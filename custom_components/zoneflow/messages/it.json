@@ -196,6 +196,10 @@
       "title": "⚠️ {cycle}: non avviato",
       "message": "La valvola principale {valve} è chiusa per sicurezza. {reason} Premi Reset Lock nella zona una volta risolto."
     },
+    "zone_latched": {
+      "title": "⚠️ {cycle}: not started",
+      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+    },
     "master_valve_reason": {
       "valve_not_closed": "{valve} non ha confermato la chiusura alla fine di un'irrigazione.",
       "valve_stuck": "{valve} è rimasta aperta troppo a lungo.",

@@ -176,6 +176,7 @@ class IrrigationState:
     flow_learned_runs: int = 0
     master_test_ts: float | None = None  # 1.8: the master valve's last monthly self-test
     master_test_ok: bool | None = None
+    high_flow_latch: bool = False  # 1.8.3: a zone without a master valve stopped for a burst pipe stays closed until Reset Lock
     master_valve_latch: str | None = None  # 1.8: why the master valve was closed for safety (until Reset Lock)
     wetted_method: str | None = None  # 1.8: the irrigation method the Wetted Share was last set from
     kc_climate_adjust: bool = True  # FAO-56 eq. 62: follow the zone's measured wind and humidity

@@ -196,6 +196,10 @@
       "title": "⚠️ {cycle}: niet gestart",
       "message": "De hoofdklep {valve} is voor de veiligheid dicht. {reason} Druk op Reset Lock bij de zone zodra het verholpen is."
     },
+    "zone_latched": {
+      "title": "⚠️ {cycle}: not started",
+      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+    },
     "master_valve_reason": {
       "valve_not_closed": "{valve} bevestigde aan het eind van een beurt niet dat hij dicht was.",
       "valve_stuck": "{valve} stond veel te lang open.",

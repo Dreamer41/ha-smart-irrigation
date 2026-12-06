@@ -196,6 +196,10 @@
       "title": "⚠️ {cycle}: ei aloitettu",
       "message": "Pääventtiili {valve} on suljettu turvallisuussyistä. {reason} Paina vyöhykkeen Reset Lock, kun vika on korjattu."
     },
+    "zone_latched": {
+      "title": "⚠️ {cycle}: ei aloitettu",
+      "message": "Vyöhyke suljettiin turvallisuussyistä, koska vuoto tai putkirikko pysäytti edellisen ajon. Paina vyöhykkeen Reset Lock, kun vika on korjattu."
+    },
     "master_valve_reason": {
       "valve_not_closed": "{valve} ei vahvistanut sulkeutuneensa kastelun lopussa.",
       "valve_stuck": "{valve} oli auki aivan liian kauan.",

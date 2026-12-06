@@ -196,6 +196,10 @@
       "title": "⚠️ {cycle}: не запущено",
       "message": "Главный клапан {valve} закрыт для безопасности. {reason} После устранения нажмите Reset Lock в зоне."
     },
+    "zone_latched": {
+      "title": "⚠️ {cycle}: not started",
+      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+    },
     "master_valve_reason": {
       "valve_not_closed": "{valve} не подтвердил закрытие в конце полива.",
       "valve_stuck": "{valve} был открыт слишком долго.",

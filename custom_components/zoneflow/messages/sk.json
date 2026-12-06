@@ -196,6 +196,10 @@
       "title": "⚠️ {cycle}: nespustené",
       "message": "Hlavný ventil {valve} je z bezpečnostných dôvodov zatvorený. {reason} Po oprave stlačte na zóne Reset Lock."
     },
+    "zone_latched": {
+      "title": "⚠️ {cycle}: not started",
+      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+    },
     "master_valve_reason": {
       "valve_not_closed": "{valve} na konci zálievky nepotvrdil zatvorenie.",
       "valve_stuck": "{valve} zostal otvorený príliš dlho.",

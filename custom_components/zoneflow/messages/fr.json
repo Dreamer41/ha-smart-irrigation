@@ -196,6 +196,10 @@
       "title": "⚠️ {cycle} : non lancé",
       "message": "La vanne maîtresse {valve} est fermée par sécurité. {reason} Appuyez sur Reset Lock dans la zone une fois le problème réglé."
     },
+    "zone_latched": {
+      "title": "⚠️ {cycle}: not started",
+      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+    },
     "master_valve_reason": {
       "valve_not_closed": "{valve} n'a pas confirmé sa fermeture à la fin d'un arrosage.",
       "valve_stuck": "{valve} est restée ouverte bien trop longtemps.",

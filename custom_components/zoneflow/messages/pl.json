@@ -196,6 +196,10 @@
       "title": "⚠️ {cycle}: nie uruchomiono",
       "message": "Zawór główny {valve} jest zamknięty dla bezpieczeństwa. {reason} Po naprawie naciśnij Reset Lock w strefie."
     },
+    "zone_latched": {
+      "title": "⚠️ {cycle}: not started",
+      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+    },
     "master_valve_reason": {
       "valve_not_closed": "{valve} nie potwierdził zamknięcia na końcu podlewania.",
       "valve_stuck": "{valve} był otwarty zdecydowanie za długo.",

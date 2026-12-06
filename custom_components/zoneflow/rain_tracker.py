@@ -36,6 +36,11 @@ MANUAL_RAIN_MAX_AGE_MINUTES = 14 * 24 * 60
 # How long raw tip samples are kept before being pruned (must cover the
 # longest rolling window above, i.e. 14 days) plus slack.
 RAIN_SAMPLE_RETENTION_MINUTES = 15 * 24 * 60
+# Samples older than this are thinned to one per RAIN_THIN_BUCKET_SECONDS (1.8.3): a gauge that
+# reports every few seconds would otherwise keep tens of thousands of samples. Every window that
+# reaches further back than a day is still accurate to ten minutes.
+RAIN_THIN_AFTER_SECONDS = 24 * 3600
+RAIN_THIN_BUCKET_SECONDS = 600
 
 
 @dataclass
@@ -62,6 +67,16 @@ class RainWindowTracker:
                 break
         if keep_from > 0:
             self.samples = self.samples[keep_from:]
+        thin_before = now_ts - RAIN_THIN_AFTER_SECONDS
+        if len(self.samples) > 2 and self.samples[1][0] < thin_before:
+            thinned: list[tuple[float, float]] = []
+            last_bucket = None
+            for t, c in self.samples:
+                bucket = int(t // RAIN_THIN_BUCKET_SECONDS)
+                if t >= thin_before or bucket != last_bucket:
+                    thinned.append((t, c))
+                last_bucket = bucket
+            self.samples = thinned
 
     def latest_cumulative(self) -> float:
         return self.samples[-1][1] if self.samples else 0.0

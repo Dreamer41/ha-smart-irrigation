@@ -255,3 +255,69 @@ async def test_real_rain_still_keeps_the_override_off(hass, fake_valve_services)
     await c.async_add_manual_rain(20.0) if hasattr(c, "async_add_manual_rain") else None
     if hasattr(c, "async_add_manual_rain"):
         assert await c._forecast_gate_allows_run("routine") is False
+
+
+# --- RSE jump limit: 150 mm ---------------------------------------------------------------------
+@pytest.mark.asyncio
+async def test_a_200_mm_jump_in_one_gauge_reading_is_not_rain(hass, tmp_path):
+    from .test_rain_sources import _set, _zone as _rain_zone
+    from custom_components.zoneflow.const import RAIN_SOURCE_AMOUNT
+
+    _entry, controller = await _rain_zone(hass, tmp_path, RAIN_SOURCE_AMOUNT, 0.0)
+    await _set(hass, 0.2)
+    await _set(hass, 200)  # a glitch: heavier than any real reading
+    await _set(hass, 0.1)
+    assert controller.rain_windows()["24h"] == pytest.approx(0.3)
+
+
+# --- Soil probe exactly 0 ------------------------------------------------------------------------
+@pytest.mark.asyncio
+async def test_a_probe_reading_exactly_zero_is_not_trusted_but_a_low_reading_is(hass, fake_valve_services):
+    from .test_soil_moisture_gate import _probe_zone
+
+    zero = await _probe_zone(hass, "0")
+    assert zero.soil_moisture_status() == "implausible" and zero.soil_moisture_reading() is None
+    assert zero.soil_moisture_raw() == 0.0  # the sensor still shows what the probe says
+
+
+# --- RSE-6: old samples are thinned --------------------------------------------------------------
+def test_rain_samples_older_than_a_day_are_thinned_and_windows_stay_right():
+    from custom_components.zoneflow.rain_tracker import RainWindowTracker
+
+    now = 2_000_000_000.0
+    t = RainWindowTracker()
+    n = 30000
+    for i in range(n):  # a reading every 40 s over 14 days, 0.01 mm each
+        t.samples.append((now - 14 * 86400 + i * (14 * 86400 / n), i * 0.01))
+    before = t.all_windows_mm(now)
+    t.prune(now)
+    after = t.all_windows_mm(now)
+    assert len(t.samples) < 4500  # 30000 -> 13 days x 144 + the last day untouched
+    for name in ("15min", "30min", "60min"):
+        assert after[name] == before[name]  # the last day is not touched
+    for name in ("24h", "3d", "7d", "14d"):  # the baseline may sit up to ten minutes earlier
+        assert after[name] == pytest.approx(before[name], abs=0.2)
+    assert t.samples[-1] == (now - 14 * 86400 + (n - 1) * (14 * 86400 / n), (n - 1) * 0.01)  # latest kept
+    again = list(t.samples)
+    t.prune(now)
+    assert t.samples == again  # nothing more to thin
+
+
+# --- Burst-pipe latch without a master valve --------------------------------------------------------
+@pytest.mark.asyncio
+async def test_a_zone_without_a_master_valve_stays_closed_after_flow_too_high_until_reset(hass, fake_valve_services, monkeypatch, tmp_path):
+    from .test_flow_delivery import _flow_zone
+
+    monkeypatch.setattr(controller_module, "FLOW_HIGH_SECONDS", 0.05)
+    c, clock, events, fake = await _flow_zone(hass, monkeypatch, tmp_path, unit="L/min", rate=100.0)
+    await c.numbers["zone_flow_l_min"].async_set_metric_value(5.0)
+    await c.run_routine_irrigation()
+    await hass.async_block_till_done()
+    assert "Flow Too High" in events and c.store.state.high_flow_latch is True
+    events.clear()
+    c.store.state.last_routine_ts = 0.0
+    await c.run_routine_irrigation()
+    await hass.async_block_till_done()
+    assert "Routine Irrigation Refused (Burst Pipe Latch)" in events and hass.states.get(VALVE).state == "off"
+    await c.reset_lock()
+    assert c.store.state.high_flow_latch is False

@@ -3309,6 +3309,10 @@ class ZoneFlowController:
         Notifications off. The run ends interrupted; the lock goes only once the valve is closed."""
         self._expected_pulse_minutes = None
         self._high_flow_closed = await self._close_cycle_valve()
+        if self._master() is None:
+            # No master valve to latch: the zone itself stays closed until Reset Lock (1.8.3).
+            self.store.state.high_flow_latch = True
+            await self.store.async_save()
         now = dt_util.utcnow().timestamp()
         rate = self._flow.rate_l_min(now) if self._flow is not None else None
         if (master := self._master()) is not None:
@@ -3440,7 +3444,9 @@ class ZoneFlowController:
     def soil_moisture_check(self) -> tuple[float | None, str | None]:
         """(usable reading, problem). Problem is None for a good reading,
         else "offline" (missing / unavailable / not a number), "implausible"
-        (outside 0-100%) or "stale"; with a problem the reading is None.
+        (outside 0-100%, or exactly 0: a probe that lost its sensor shows 0
+        instead of going unavailable, and real soil never reads exactly 0.0,
+        1.8.3) or "stale"; with a problem the reading is None.
 
         "Stale" = no new report for SOIL_MOISTURE_STALE_SECONDS. That can be
         a device that died without going unavailable -- but MQTT
@@ -3460,7 +3466,7 @@ class ZoneFlowController:
         value = self.soil_moisture_raw()
         if state is None or value is None:
             return None, "offline"
-        if not 0.0 <= value <= 100.0:
+        if not 0.0 < value <= 100.0:
             return None, "implausible"
         reported = getattr(state, "last_reported", None) or state.last_updated
         if (dt_util.utcnow() - reported).total_seconds() > SOIL_MOISTURE_STALE_SECONDS:
@@ -3805,6 +3811,20 @@ class ZoneFlowController:
         deducted_mm_for_log: float,
         runtime_for_log: int,
     ) -> bool:
+        if self.store.state.high_flow_latch:
+            await self._set_lock(False)  # nothing was opened
+            await self._log_event(
+                event_type=f"{kind} Refused (Burst Pipe Latch)",
+                status="WARNING",
+                target_mm=target_mm_for_log,
+                deducted_mm=deducted_mm_for_log,
+                runtime=0,
+                notify_phone=True,
+                message="zone_latched",
+                params={"cycle": self._cycle_name(kind)},
+                level=LEVEL_WARNING,
+            )
+            return False
         preamble = self.number("pump_preamble_seconds")
         # The zone before this one handed the pump over with its valve still
         # open (valve overlap): the pump is already running, no warm-up.
@@ -5807,6 +5827,7 @@ class ZoneFlowController:
         await self.greenhouse.async_reset_mist_halt()  # a halted mister too
         await self._set_lock(False)
         await self._set_abort(False)
+        self.store.state.high_flow_latch = False
         if (master := self._master()) is not None:
             await master.async_reset()  # a master valve closed for safety may open again
         await self._log_event(

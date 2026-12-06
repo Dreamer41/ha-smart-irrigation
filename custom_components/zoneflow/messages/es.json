@@ -196,6 +196,10 @@
       "title": "⚠️ {cycle}: no iniciado",
       "message": "La válvula maestra {valve} está cerrada por seguridad. {reason} Pulsa Reset Lock en la zona cuando esté arreglado."
     },
+    "zone_latched": {
+      "title": "⚠️ {cycle}: not started",
+      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+    },
     "master_valve_reason": {
       "valve_not_closed": "{valve} no confirmó que se cerró al final de un riego.",
       "valve_stuck": "{valve} estuvo abierta demasiado tiempo.",

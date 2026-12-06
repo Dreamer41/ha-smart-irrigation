@@ -196,6 +196,10 @@
       "title": "⚠️ {cycle}: inte startad",
       "message": "Huvudventilen {valve} är stängd av säkerhetsskäl. {reason} Tryck Reset Lock på zonen när det är åtgärdat."
     },
+    "zone_latched": {
+      "title": "⚠️ {cycle}: not started",
+      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+    },
     "master_valve_reason": {
       "valve_not_closed": "{valve} bekräftade inte att den stängde i slutet av en bevattning.",
       "valve_stuck": "{valve} stod öppen alldeles för länge.",
