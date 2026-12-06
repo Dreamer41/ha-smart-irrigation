@@ -2320,7 +2320,7 @@ worked out from Zone Flow.
 - A flow rate learned from these runs is pointed out in Check my setup when it
   is far from the Flow Rate setting.
 - **Impossible readings are ignored.** A meter total that jumps by more than
-  10,000 L in one reading (and a rain counter that jumps by more than 500 mm) is
+  10,000 L in one reading (and a rain counter that jumps by more than 150 mm) is
   taken as a broken sensor, not as water or rain. If a person reports a jump like
   that, tell them it was ignored and to check the sensor.
 - **Rate meters.** A flow meter that reports a rate (L/min, m³/h, gal/min) is

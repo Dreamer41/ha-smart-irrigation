@@ -19,6 +19,10 @@ from homeassistant.helpers import entity_registry as er
 
 _LOGGER = logging.getLogger(__name__)
 
+
+class ValveUnavailable(HomeAssistantError):
+    """The valve was offline when it was asked to open: nothing was sent, it was never opened."""
+
 # 1.8.3: a safety path must never wait for ever on one device that does not answer.
 DEVICE_CALL_TIMEOUT_SECONDS = 30
 
@@ -99,8 +103,8 @@ async def async_open(
     an unavailable entity, so without this a run would "water" a valve that never opened."""
     if confirm and not is_opensprinkler_station(hass, entity_id):
         before = hass.states.get(entity_id)
-        if is_offline(before):
-            raise HomeAssistantError(f"{entity_id} is {before.state}: it cannot be opened")
+        if before is not None and before.state == "unavailable":  # "unknown" is a valve that has not reported yet: it is tried
+            raise ValveUnavailable(f"{entity_id} is unavailable: it cannot be opened")
     if is_opensprinkler_station(hass, entity_id):
         running = state_entity(hass, entity_id)
         if running == entity_id:

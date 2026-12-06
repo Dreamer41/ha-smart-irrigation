@@ -378,6 +378,8 @@ class ZoneFlowController:
         self._valve_stuck_cancel = None
         self._crop_seasons: dict[str, CropSeason] = {}  # data/crop_kc.json, loaded in async_setup
         self._valve_stuck_retries = 0
+        self._opened_this_run = False  # a pulse of the running cycle really opened the valve
+        self._open_refused = False  # the cycle's valve was offline and was never opened (1.8.3)
         self._valve_stuck_fired = False  # the watchdog fired and the valve has not reported closed since
         self._valve_open_since = None  # when the valve first opened (or began to), for the stuck-valve watchdog
         self._power_loss_cancel = None
@@ -3811,6 +3813,8 @@ class ZoneFlowController:
         deducted_mm_for_log: float,
         runtime_for_log: int,
     ) -> bool:
+        self._opened_this_run = False
+        self._open_refused = False
         if self.store.state.high_flow_latch:
             await self._set_lock(False)  # nothing was opened
             await self._log_event(
@@ -3873,7 +3877,9 @@ class ZoneFlowController:
         finally:
             if master is not None:
                 valve = self._cycle_valve or self.store.state.lock_valve or self.valve_entity
-                closed = await self._valve_confirmed_closed(valve) if valve else True
+                # A valve that was offline and never opened is not "not confirmed closed": it must not
+                # close the shared master for every other zone (1.8.3).
+                closed = True if (self._open_refused or not valve) else await self._valve_confirmed_closed(valve)
                 await master.async_release(self, valve_closed=closed)
 
     def _master_test_wanted(self, master: master_valve.MasterValve) -> bool:
@@ -4180,9 +4186,12 @@ class ZoneFlowController:
                     self.hass, valve, (limit_minutes if flow_pulse else pulse_minutes) * 60 + OPEN_RUN_MARGIN_SECONDS,
                     confirm=True,
                 )
-            except Exception:
+            except Exception as err:
                 self._pulse_started_ts = None  # it never started: no watering time to count
+                if isinstance(err, zone_valve.ValveUnavailable) and not self._opened_this_run:
+                    self._open_refused = True
                 raise
+            self._opened_this_run = True
 
             # The pump-power audit only makes sense when a pump-power
             # sensor is actually configured -- without one, _pump_watts()
@@ -5828,6 +5837,7 @@ class ZoneFlowController:
         await self._set_lock(False)
         await self._set_abort(False)
         self.store.state.high_flow_latch = False
+        await self.store.async_save()  # a restart right after must not bring the latch back
         if (master := self._master()) is not None:
             await master.async_reset()  # a master valve closed for safety may open again
         await self._log_event(

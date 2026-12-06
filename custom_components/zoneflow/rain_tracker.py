@@ -69,13 +69,20 @@ class RainWindowTracker:
             self.samples = self.samples[keep_from:]
         thin_before = now_ts - RAIN_THIN_AFTER_SECONDS
         if len(self.samples) > 2 and self.samples[1][0] < thin_before:
+            # The LAST sample of each old bucket is kept: the total never goes down, so it holds the
+            # whole bucket's rain at the bucket's own time. (Keeping the first would date the rest of
+            # a burst to the next sample, possibly days later, and into a newer window.)
             thinned: list[tuple[float, float]] = []
-            last_bucket = None
-            for t, c in self.samples:
-                bucket = int(t // RAIN_THIN_BUCKET_SECONDS)
-                if t >= thin_before or bucket != last_bucket:
+            for i, (t, c) in enumerate(self.samples):
+                following = self.samples[i + 1][0] if i + 1 < len(self.samples) else None
+                if (
+                    i == 0  # the oldest sample is the baseline of every window that reaches back past it
+                    or t >= thin_before
+                    or following is None
+                    or following >= thin_before
+                    or int(following // RAIN_THIN_BUCKET_SECONDS) != int(t // RAIN_THIN_BUCKET_SECONDS)
+                ):
                     thinned.append((t, c))
-                last_bucket = bucket
             self.samples = thinned
 
     def latest_cumulative(self) -> float:

@@ -321,3 +321,82 @@ async def test_a_zone_without_a_master_valve_stays_closed_after_flow_too_high_un
     assert "Routine Irrigation Refused (Burst Pipe Latch)" in events and hass.states.get(VALVE).state == "off"
     await c.reset_lock()
     assert c.store.state.high_flow_latch is False
+
+
+def test_thinning_keeps_when_old_rain_fell_so_a_gap_does_not_move_it_into_a_newer_window():
+    """A burst of tips four days ago, then a dry gap, then a tip yesterday: after the old samples are
+    thinned the 3-day window must still not hold the old burst (found in the pre-push review)."""
+    from custom_components.zoneflow.rain_tracker import RainWindowTracker
+
+    now = 2_000_000_000.0
+    t = RainWindowTracker()
+    burst = now - 4 * 86400
+    for i in range(6):  # six tips two minutes apart: one ten-minute bucket
+        t.samples.append((burst + i * 120, 1.0 + 0.3 * (i + 1)))
+    t.samples.insert(0, (burst - 3600, 1.0))
+    t.samples.append((now - 3600, 2.9))  # a single tip an hour ago
+    expected_3d = t.window_sum_mm(3 * 1440, now)
+    assert expected_3d == pytest.approx(0.1)  # only the last tip is inside three days
+    t.prune(now)
+    assert t.window_sum_mm(3 * 1440, now) == pytest.approx(expected_3d)
+    assert t.window_sum_mm(7 * 1440, now) == pytest.approx(1.9)
+
+
+def test_manual_rain_from_days_ago_survives_thinning():
+    from custom_components.zoneflow.rain_tracker import RainWindowTracker
+
+    now = 2_000_000_000.0
+    t = RainWindowTracker()
+    t.insert(now - 3 * 86400, 5.0)  # entered later: a step 3 days ago
+    t.insert(now - 60, 1.0)
+    t.prune(now)
+    assert t.window_sum_mm(2 * 1440, now) == pytest.approx(1.0)
+    assert t.window_sum_mm(5 * 1440, now) == pytest.approx(6.0)
+
+
+@pytest.mark.asyncio
+async def test_a_valve_that_has_not_reported_yet_is_still_tried(hass, fake_valve_services):
+    """A switch showing "unknown" (nothing reported since a restart) is opened, not refused."""
+    hass.states.async_set("switch.tap", "unknown")
+    await zone_valve.async_open(hass, "switch.tap", confirm=True)
+    assert hass.states.get("switch.tap").state == "on"
+
+
+# --- Found by the outside hunt before the push ---------------------------------------------------
+@pytest.mark.asyncio
+async def test_reset_lock_persists_the_cleared_burst_latch(hass, fake_valve_services, hass_storage, monkeypatch, tmp_path):
+    """After Reset Lock the stored file must no longer say the zone is latched (a restart right after
+    would otherwise close the zone again though the person reset it)."""
+    controller, clock, events = await _zone(hass, monkeypatch, tmp_path)
+    controller.store.state.high_flow_latch = True
+    await controller.store.async_save()
+    key = f"{DOMAIN}_{controller.entry.entry_id}"
+    assert hass_storage[key]["data"]["high_flow_latch"] is True
+    await controller.reset_lock()
+    await hass.async_block_till_done()
+    assert controller.store.state.high_flow_latch is False
+    assert hass_storage[key]["data"]["high_flow_latch"] is False, "Reset Lock cleared the latch in memory only"
+
+
+@pytest.mark.asyncio
+async def test_an_offline_zone_valve_does_not_latch_the_shared_master_for_every_zone(hass, fake_valve_services, monkeypatch, tmp_path):
+    """A zone valve that is unavailable is refused (never opened). The master valve behind it, and so every
+    other zone on it, should not be closed for safety until Reset Lock because of a valve that never opened."""
+    controller, clock, events = await _master_zone(hass, monkeypatch, tmp_path)
+
+    async def like_ha_turn_on(call):
+        for entity_id in call.data["entity_id"] if not isinstance(call.data["entity_id"], str) else [call.data["entity_id"]]:
+            st = hass.states.get(entity_id)
+            if st is not None and st.state == "unavailable":
+                continue  # Home Assistant skips unavailable entities silently
+            hass.states.async_set(entity_id, "on")
+
+    hass.services.async_register("switch", "turn_on", like_ha_turn_on)
+    hass.states.async_set(VALVE, "unavailable")
+    await hass.async_block_till_done()
+    await controller.run_routine_irrigation()
+    await hass.async_block_till_done()
+    print("EVENTS", events, "latch", controller.store.state.master_valve_latch)
+    assert controller.store.state.master_valve_latch is None, "one offline valve closed the master for all zones until Reset Lock"
+
+
