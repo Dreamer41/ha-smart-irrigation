@@ -3446,9 +3446,8 @@ class ZoneFlowController:
     def soil_moisture_check(self) -> tuple[float | None, str | None]:
         """(usable reading, problem). Problem is None for a good reading,
         else "offline" (missing / unavailable / not a number), "implausible"
-        (outside 0-100%, or exactly 0: a probe that lost its sensor shows 0
-        instead of going unavailable, and real soil never reads exactly 0.0,
-        1.8.3) or "stale"; with a problem the reading is None.
+        (outside 0-100%) or "stale"; with a problem the reading is None. Exactly 0 is
+        a valid dry reading: many whole-percent probes show 0 when the soil is bone dry.
 
         "Stale" = no new report for SOIL_MOISTURE_STALE_SECONDS. That can be
         a device that died without going unavailable -- but MQTT
@@ -3468,7 +3467,7 @@ class ZoneFlowController:
         value = self.soil_moisture_raw()
         if state is None or value is None:
             return None, "offline"
-        if not 0.0 < value <= 100.0:
+        if not 0.0 <= value <= 100.0:
             return None, "implausible"
         reported = getattr(state, "last_reported", None) or state.last_updated
         if (dt_util.utcnow() - reported).total_seconds() > SOIL_MOISTURE_STALE_SECONDS:

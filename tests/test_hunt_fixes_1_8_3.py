@@ -270,14 +270,13 @@ async def test_a_200_mm_jump_in_one_gauge_reading_is_not_rain(hass, tmp_path):
     assert controller.rain_windows()["24h"] == pytest.approx(0.3)
 
 
-# --- Soil probe exactly 0 ------------------------------------------------------------------------
+# --- Soil probe exactly 0 is a dry reading (decided 2026-12-06: integer-percent probes show 0 when dry) --
 @pytest.mark.asyncio
-async def test_a_probe_reading_exactly_zero_is_not_trusted_but_a_low_reading_is(hass, fake_valve_services):
+async def test_a_probe_reading_exactly_zero_counts_as_dry(hass, fake_valve_services):
     from .test_soil_moisture_gate import _probe_zone
 
     zero = await _probe_zone(hass, "0")
-    assert zero.soil_moisture_status() == "implausible" and zero.soil_moisture_reading() is None
-    assert zero.soil_moisture_raw() == 0.0  # the sensor still shows what the probe says
+    assert zero.soil_moisture_reading() == 0.0 and zero.soil_moisture_status() == "dry"
 
 
 # --- RSE-6: old samples are thinned --------------------------------------------------------------
