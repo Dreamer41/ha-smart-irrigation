@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle}: zastaveno deštěm",
       "message": "Zastaveno po {given} z {planned} min: za posledních 30 minut napršelo {rain}. Další naplánovaný běh rozhodne znovu a tento déšť započítá."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ Zálivka i přes předpověď",
       "message": "Déšť byl opakovaně předpovídán, ale nenapršelo nic (počet dní: {days}, limit této zóny: {limit}) — zalévá se i tak."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle}: vynecháno v {time}, půda po dešti vysychá do {until}",
     "skipped_forecast": "{cycle}: vynecháno v {time}, předpověď deště {rain}",
     "skipped_rain_credit": "{cycle}: vynecháno v {time}, nedávný déšť ({rain}) pokryl potřebných {target}",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle} započítáno jako hotové v {time}: déšť ({rain}) byl větší než {target}, které by dala",
     "skipped_wet_fortnight": "{cycle}: pozdrženo v {time}, za posledních 14 dní napršelo {rain}",
     "skipped_service": "{cycle}: vynecháno v {time}, ventil používal servisní běh",

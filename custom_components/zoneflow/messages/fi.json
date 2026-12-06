@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle} keskeytyi sateen vuoksi",
       "message": "Keskeytyi, kun {given}/{planned} min oli kasteltu: viimeisen 30 minuutin aikana satoi {rain}. Seuraava ajastettu kastelu päättää uudelleen ja huomioi tämän sateen."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} pysäytettiin sään takia",
+      "message": "Pysäytettiin {given}/{planned} min jälkeen: {reason}. Seuraava ajastettu ajo päättää uudelleen."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "lämpötila on alle hallarajan",
+      "rain": "sadeanturi näyttää märkää",
+      "wind": "tuuli ylittää rajan"
+    },
     "forecast_override": {
       "title": "⏱️ Kastellaan ennusteesta huolimatta",
       "message": "Sadetta on ennustettu toistuvasti, mutta sitä ei ole tullut {days} päivään (vyöhykkeen raja: {limit} pv) — kastellaan silti."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle} ohitettu klo {time}: maa kuivuu sateen jälkeen {until} asti",
     "skipped_forecast": "{cycle} ohitettu klo {time}: ennusteessa sadetta {rain}",
     "skipped_rain_credit": "{cycle} ohitettu klo {time}: viimeaikainen sade ({rain}) kattaa tarpeen ({target})",
+    "skipped_no_demand": "{cycle} ohitettu klo {time}: tarvittava vesi ({target}) on alle minuutin kastelu",
     "watered_by_rain": "{cycle} laskettiin tehdyksi klo {time}: sade ({rain}) oli enemmän kuin sen antama {target}",
     "skipped_wet_fortnight": "{cycle} lykätty klo {time}: 14 päivässä satanut {rain}",
     "skipped_service": "{cycle} ohitettu klo {time}: huoltoajo käytti venttiiliä",

@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle}: зупинено через дощ",
       "message": "Зупинено після {given} з {planned} хв: за останні 30 хвилин випало {rain}. Наступний запуск за розкладом вирішить знову з урахуванням цього дощу."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ Полив попри прогноз",
       "message": "Дощ постійно прогнозували, але його не було (днів без дощу: {days}, ліміт цієї зони: {limit}) — поливаємо все одно."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle} пропущено о {time}: ґрунт підсихає після дощу до {until}",
     "skipped_forecast": "{cycle} пропущено о {time}: прогнозують {rain} дощу",
     "skipped_rain_credit": "{cycle} пропущено о {time}: недавній дощ ({rain}) покриває потрібні {target}",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle} зараховано як виконаний о {time}: дощ ({rain}) перевищив {target}, які він дав би",
     "skipped_wet_fortnight": "{cycle} відкладено о {time}: за останні 14 днів випало {rain} дощу",
     "skipped_service": "{cycle} пропущено о {time}: клапан був зайнятий сервісним запуском",

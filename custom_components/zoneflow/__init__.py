@@ -671,8 +671,13 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if unloaded and entry.disabled_by is not None:
         issues.async_remove(hass, entry.entry_id)  # a disabled zone has nothing to fix
     if unloaded:
-        controller: ZoneFlowController = hass.data[DOMAIN].pop(entry.entry_id)
-        await controller.async_unload()
+        # Still listed while it unloads, so a master valve closed for safety during that can keep
+        # its "closed until Reset Lock" latch on this zone (1.8.3).
+        controller: ZoneFlowController = hass.data[DOMAIN][entry.entry_id]
+        try:
+            await controller.async_unload()
+        finally:
+            hass.data[DOMAIN].pop(entry.entry_id, None)
         if not hass.data[DOMAIN]:
             for service in (
                 SERVICE_RUN_DEEP_SOAK,

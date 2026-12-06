@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle}: przerwano z powodu deszczu",
       "message": "Przerwano po {given} z {planned} min: w ostatnich 30 minutach spadło {rain}. Następne zaplanowane podlewanie zdecyduje ponownie, uwzględniając ten deszcz."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ Podlewanie mimo prognozy",
       "message": "Prognoza wciąż zapowiadała deszcz, ale nie padało (dni bez deszczu: {days}, limit tej strefy: {limit}) — mimo to strefa zostanie podlana."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle}: pominięto o {time} – gleba przesycha po deszczu do {until}",
     "skipped_forecast": "{cycle}: pominięto o {time} – prognoza deszczu {rain}",
     "skipped_rain_credit": "{cycle}: pominięto o {time} – niedawny deszcz ({rain}) pokrywa potrzebne {target}",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle} zaliczone jako wykonane o {time}: deszcz ({rain}) był większy niż {target}, które by dało",
     "skipped_wet_fortnight": "{cycle}: wstrzymano o {time} – deszcz w ostatnich 14 dniach: {rain}",
     "skipped_service": "{cycle}: pominięto o {time} – zawór był zajęty przez uruchomienie serwisowe",

@@ -39,7 +39,7 @@ LEARN_MORE = "https://zoneflowirrigation.com/docs/sensors"
 OFFLINE = ("unavailable", "unknown")
 
 
-SENSOR_ROLES = ("temperature", "rain_gauge", "soil_moisture", "pump_power", "flow_meter", "weather")
+SENSOR_ROLES = ("temperature", "rain_gauge", "rain_sensor", "soil_moisture", "pump_power", "flow_meter", "weather")
 ALL_KEYS = (
     "valve_unavailable",
     "notify_missing",
@@ -106,6 +106,7 @@ def _sensors(controller: ZoneFlowController) -> dict[str, str | None]:
         # A crop's temperature is its greenhouse's sensor: reported there once.
         "temperature": None if controller.is_crop else controller.outdoor_temp_entity,
         "rain_gauge": controller.rain_counter_entity,
+        "rain_sensor": controller.rain_sensor_entity,  # 1.8.3: a dead one used to leave the zone watering in rain unnoticed
         "soil_moisture": controller.soil_moisture_entity,
         "pump_power": controller.pump_power_entity,
         "flow_meter": controller.flow_meter_entity,

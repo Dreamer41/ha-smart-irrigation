@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle}: eső miatt leállt",
       "message": "Leállt {given} min után (tervezett: {planned} min): az elmúlt 30 percben {rain} eső esett. A következő ütemezett öntözés ezt az esőt is figyelembe véve dönt újra."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ Öntözés az előrejelzés ellenére",
       "message": "Folyamatosan esőt jeleztek előre, de {days} napja nem esett (a zóna korlátja {limit} nap) — öntözés ennek ellenére."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle} kihagyva ({time}): száradás eső után, eddig: {until}",
     "skipped_forecast": "{cycle} kihagyva ({time}): {rain} eső várható",
     "skipped_rain_credit": "{cycle} kihagyva ({time}): a friss eső ({rain}) fedezi a szükséges {target} mennyiséget",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle} elvégzettnek számít ekkor: {time}: az eső ({rain}) több volt, mint a {target}, amit adna",
     "skipped_wet_fortnight": "{cycle} visszatartva ({time}): {rain} eső az elmúlt 14 napban",
     "skipped_service": "{cycle} kihagyva ({time}): szervizfuttatás használta a szelepet",

@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle}: interruzione per pioggia",
       "message": "Interruzione dopo {given} su {planned} min: sono caduti {rain} negli ultimi 30 minuti. Il prossimo ciclo programmato deciderà di nuovo, tenendo conto di questa pioggia."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ Irrigazione nonostante le previsioni",
       "message": "La pioggia continua a essere prevista ma non ne cade da {days} giorni (il limite di questa zona è {limit} giorni) — si irriga comunque."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle} saltata alle {time}: asciugatura dopo la pioggia fino a {until}",
     "skipped_forecast": "{cycle} saltata alle {time}: previsti {rain} di pioggia",
     "skipped_rain_credit": "{cycle} saltata alle {time}: la pioggia recente ({rain}) copre i {target} necessari",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle} contato come eseguito alle {time}: la pioggia ({rain}) ha superato i {target} che avrebbe dato",
     "skipped_wet_fortnight": "{cycle} non avviata alle {time}: {rain} di pioggia negli ultimi 14 giorni",
     "skipped_service": "{cycle} saltata alle {time}: un ciclo di manutenzione usava la valvola",

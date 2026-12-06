@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle} gestopt door regen",
       "message": "Gestopt na {given} van {planned} min: er viel {rain} in de laatste 30 minuten. De volgende geplande beurt beslist opnieuw, met deze regen erbij."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ Water geven ondanks de verwachting",
       "message": "Er werd steeds regen verwacht maar in {days} dagen viel er niets (de grens van deze zone is {limit} dagen) — er wordt toch water gegeven."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle} overgeslagen om {time}: opdrogen na regen tot {until}",
     "skipped_forecast": "{cycle} overgeslagen om {time}: {rain} regen verwacht",
     "skipped_rain_credit": "{cycle} overgeslagen om {time}: recente regen ({rain}) dekt de benodigde {target}",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle} om {time} als gedaan geteld: de regen ({rain}) was meer dan de {target} die het zou geven",
     "skipped_wet_fortnight": "{cycle} uitgesteld om {time}: {rain} regen in de laatste 14 dagen",
     "skipped_service": "{cycle} overgeslagen om {time}: proefdraaien gebruikte de klep",

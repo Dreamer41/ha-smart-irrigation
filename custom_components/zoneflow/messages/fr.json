@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle} arrêté par la pluie",
       "message": "Arrêté après {given} min sur {planned} : {rain} tombés ces 30 dernières minutes. Le prochain arrosage programmé décidera à nouveau en tenant compte de cette pluie."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ Arrosage malgré la prévision",
       "message": "De la pluie était sans cesse annoncée mais rien n'est tombé depuis {days} jours (limite de cette zone : {limit} jours) — arrosage quand même."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle} sauté à {time} : ressuyage après la pluie jusqu'au {until}",
     "skipped_forecast": "{cycle} sauté à {time} : {rain} de pluie prévus",
     "skipped_rain_credit": "{cycle} sauté à {time} : la pluie récente ({rain}) couvre les {target} nécessaires",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle} comptabilisé comme fait à {time} : la pluie ({rain}) a dépassé les {target} qu'il aurait donnés",
     "skipped_wet_fortnight": "{cycle} non lancé à {time} : {rain} de pluie sur 14 jours",
     "skipped_service": "{cycle} sauté à {time} : un test de maintenance utilisait la vanne",

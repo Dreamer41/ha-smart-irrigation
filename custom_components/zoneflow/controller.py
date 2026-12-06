@@ -1501,6 +1501,17 @@ class ZoneFlowController:
             # Rain tracking starts here (a new zone, or a changed sensor): what
             # the sensor already held is no rain of today.
             state.rain_midnight_baseline_mm = cumulative_mm
+        elif cumulative_mm > tracker.latest_cumulative() + 1e-9:
+            # Rain that fell while Home Assistant was down, or while this zone was reloaded (1.8.3):
+            # it counts from when ZoneFlow was last alive, not from the counter's next tip, so the
+            # zone doesn't water a storm that already happened. Dated then (not "now"), so it is not
+            # taken for rain falling this minute.
+            now_ts = dt_util.utcnow().timestamp()
+            when = min(max(state.last_alive_ts or 0.0, tracker.samples[-1][0]), now_ts)
+            tracker.record(when, cumulative_mm)
+            state.save_rain_tracker(tracker)
+            self.store.schedule_save()
+            self._check_significant_rain()
 
     def _align_rain_calibration(self) -> None:
         """The rain samples hold cumulative mm (tips x mm per tip). If the
@@ -3072,7 +3083,12 @@ class ZoneFlowController:
 
     async def _on_power_restore(self, new_state: State) -> None:
         """Port of avocado_power_restore_check."""
-        if zone_valve.is_open(new_state):
+        if (self._runs or self._service_active) and self._pulse_started_ts is not None:
+            # A pulse of this zone's own run is open right now: the valve was offline for a moment
+            # and is still watering, not a leftover. The run (and the stuck-valve watchdog) stay in
+            # charge of closing it (1.8.3).
+            _LOGGER.info("ZoneFlow: valve back online during a pulse (%s), left to the run", new_state.state)
+        elif zone_valve.is_open(new_state):
             await zone_valve.async_close_bounded(self.hass, self.valve_entity)
             await self._log_event(
                 event_type="Power Restore Anomaly",
@@ -3668,7 +3684,9 @@ class ZoneFlowController:
         pump-power sensor configured would collide on the same key and be
         wrongly serialized with every other sensorless zone, even on
         completely independent pumps."""
-        return self.pump_id or self.pump_power_entity or f"__zone_{self.entry.entry_id}"
+        os_controller = zone_valve.opensprinkler_controller(self.hass, self.valve_entity) if self.valve_entity else None
+        # An OpenSprinkler controller runs one station at a time: its zones take turns like zones on a pump.
+        return self.pump_id or (f"__opensprinkler_{os_controller}" if os_controller else None) or self.pump_power_entity or f"__zone_{self.entry.entry_id}"
 
     def _get_pump_lock(self) -> asyncio.Lock:
         """A lock keyed by _pump_lock_key, shared across every zone (config
@@ -3882,11 +3900,11 @@ class ZoneFlowController:
                 self.hass, valve, master_valve.TEST_SETTLE_SECONDS + master_valve.TEST_MEASURE_SECONDS + OPEN_RUN_MARGIN_SECONDS
             )
             await self._pause(master_valve.TEST_SETTLE_SECONDS)  # the pipe after it drains, the pump builds pressure
-            if self._stopping or self.store.state.abort_on:
-                return
+            if self._stopping or self.store.state.abort_on or self._paused_event.is_set():
+                return  # a pause cuts the waits short: no verdict from a reading that was not waited for
             start = master_valve.test_reading(self)
             await self._pause(master_valve.TEST_MEASURE_SECONDS)
-            if self._stopping or self.store.state.abort_on:
+            if self._stopping or self.store.state.abort_on or self._paused_event.is_set():
                 return
             passed = master_valve.test_passed(self, start)
         except Exception:  # noqa: BLE001 - a failed test must never leave the zone valve open
@@ -4139,7 +4157,8 @@ class ZoneFlowController:
             self._pulse_started_ts = dt_util.utcnow().timestamp()
             try:
                 await zone_valve.async_open(
-                    self.hass, valve, (limit_minutes if flow_pulse else pulse_minutes) * 60 + OPEN_RUN_MARGIN_SECONDS
+                    self.hass, valve, (limit_minutes if flow_pulse else pulse_minutes) * 60 + OPEN_RUN_MARGIN_SECONDS,
+                    confirm=True,
                 )
             except Exception:
                 self._pulse_started_ts = None  # it never started: no watering time to count
@@ -4397,6 +4416,8 @@ class ZoneFlowController:
         unavailable or unknown is not confirmed: it may still be open, so its
         lock stays for the power-loss and stale-lock watchdogs."""
         waited = 0.0
+        if zone_valve.is_opensprinkler_station(self.hass, valve):
+            seconds = max(seconds, zone_valve.OS_CLOSE_CONFIRM_SECONDS)  # a polled sensor: it updates when it is next read
         while True:
             state = zone_valve.get_state(self.hass, valve)
             if state is None or zone_valve.is_closed(state):
@@ -4455,6 +4476,31 @@ class ZoneFlowController:
         cancel a cycle before it starts. Rain that arrives mid-cycle stops
         the rest of it. Not counted as a run -- the next scheduled run
         decides again with this rain taken into account."""
+        hold = self._hold_reason()
+        if hold is not None:
+            # The weather turned against the cycle after it started (1.8.3): frost, a rain sensor that
+            # now reads wet, or wind on a sprinkler zone. The same guards that stop a cycle from
+            # starting stop the rest of it. A manual press of Run Now never gets here (service run),
+            # and rain and wind never hold it (_hold_reason).
+            reason, _numbers = hold
+            given = int(round(self._delivered_minutes))
+            await self._set_lock(False)
+            await self._log_event(
+                event_type=f"{kind} Stopped ({reason.title()})",
+                status="Stopped",
+                target_mm=target_mm_for_log,
+                deducted_mm=deducted_mm_for_log,
+                runtime=given,
+                notify_phone=True,
+                message="stopped_by_hold",
+                params={
+                    "cycle": self._cycle_name(kind),
+                    "given": given,
+                    "planned": runtime_for_log,
+                    "reason": self._msg(f"notify.stopped_by_hold_reason.{reason}"),
+                },
+            )
+            return True
         rain_30min = self.rain_windows()["30min"]
         if rain_30min <= self.number("preirrigation_rain_threshold_mm"):
             return False
@@ -4688,7 +4734,7 @@ class ZoneFlowController:
         days_dry = (now_ts - skip_start) / 86400.0
         rain_since_skip_start = self.rain_since(skip_start)
 
-        if days_dry >= override_days and rain_since_skip_start <= 0.0:
+        if days_dry >= override_days and rain_since_skip_start < max(self.number("rain_ignore_below_mm"), 1e-9):  # rain too small to count (1.8.3) does not keep the override off
             setattr(state, count_attr, 0)
             setattr(state, start_attr, None)
             await self.store.async_save()
@@ -5186,7 +5232,9 @@ class ZoneFlowController:
         if plan.calc_runtime_minutes <= 0:
             await self._decide(
                 "routine",
-                "skipped_rain_credit",
+                # No rain behind it: the water needed is simply less than a minute of watering (cold
+                # weather, low demand), which must not be blamed on rain that did not fall (1.8.3).
+                "skipped_rain_credit" if plan.eff_rain_mm > 0.0 else "skipped_no_demand",
                 rain_mm=round(plan.eff_rain_mm, 1),
                 target_mm=round(plan.interval_target_mm, 1),
             )

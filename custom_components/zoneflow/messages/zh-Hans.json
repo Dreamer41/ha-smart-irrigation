@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle}因下雨停止",
       "message": "计划 {planned} 分钟，运行 {given} 分钟后停止：过去 30 分钟降雨 {rain}。下一次计划运行时会把这场雨考虑在内重新判断。"
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ 不顾预报照常浇水",
       "message": "一直预报有雨，但已经 {days} 天没下雨了（该区域的上限为 {limit} 天）——照常浇水。"
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle}已于 {time} 跳过：雨后晾干至 {until}",
     "skipped_forecast": "{cycle}已于 {time} 跳过：预报降雨 {rain}",
     "skipped_rain_credit": "{cycle}已于 {time} 跳过：近期降雨（{rain}）已满足所需的 {target}",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle}已于 {time} 计为完成:降雨({rain})超过了它本应给出的 {target}",
     "skipped_wet_fortnight": "{cycle}已于 {time} 暂缓：过去 14 天降雨 {rain}",
     "skipped_service": "{cycle}已于 {time} 跳过：维护运行正在使用阀门",

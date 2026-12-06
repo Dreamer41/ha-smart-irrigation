@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle} stoppad av regn",
       "message": "Stoppad efter {given} av {planned} min: {rain} har fallit de senaste 30 minuterna. Nästa schemalagda körning avgör igen och räknar med det här regnet."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ Vattnar trots prognosen",
       "message": "Prognosen har lovat regn men inget har fallit på {days} dagar (zonens gräns är {limit} dagar) — vattnar ändå."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle} överhoppad {time}: jorden torkar upp efter regn till {until}",
     "skipped_forecast": "{cycle} överhoppad {time}: {rain} regn i prognosen",
     "skipped_rain_credit": "{cycle} överhoppad {time}: senaste regnet ({rain}) täcker de {target} som behövs",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle} räknades som klar kl. {time}: regnet ({rain}) var mer än de {target} den skulle ge",
     "skipped_wet_fortnight": "{cycle} väntar {time}: {rain} regn de senaste 14 dagarna",
     "skipped_service": "{cycle} överhoppad {time}: en servicekörning använde ventilen",

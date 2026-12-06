@@ -24,6 +24,7 @@ from .const import (
     CONF_OUTDOOR_TEMP_ENTITY,
     CONF_PUMP_POWER_ENTITY,
     CONF_RAIN_COUNTER_ENTITY,
+    CONF_RAIN_SENSOR_ENTITY,
     CONF_SOIL_MOISTURE_ENTITY,
     CONF_WEATHER_ENTITY,
     DEMAND_MODEL_FAO56,
@@ -34,6 +35,7 @@ from .const import (
 SENSOR_SETTINGS: dict[str, tuple[str, selector.EntitySelectorConfig]] = {
     "temperature": (CONF_OUTDOOR_TEMP_ENTITY, selector.EntitySelectorConfig(domain="sensor", device_class="temperature")),
     "rain_gauge": (CONF_RAIN_COUNTER_ENTITY, selector.EntitySelectorConfig(domain=["counter", "sensor"])),
+    "rain_sensor": (CONF_RAIN_SENSOR_ENTITY, selector.EntitySelectorConfig(domain="binary_sensor")),
     "soil_moisture": (CONF_SOIL_MOISTURE_ENTITY, selector.EntitySelectorConfig(domain="sensor")),
     "pump_power": (CONF_PUMP_POWER_ENTITY, selector.EntitySelectorConfig(domain="sensor")),
     "flow_meter": (CONF_FLOW_METER_ENTITY, selector.EntitySelectorConfig(domain="sensor")),

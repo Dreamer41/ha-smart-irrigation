@@ -36,7 +36,9 @@ OPENSPRINKLER = "opensprinkler"
 _OS_SWITCH_PART = "_switch_station_enabled_"
 _OS_RUNNING_PART = "_binary_sensor_station_running_"
 OS_MAX_RUN_SECONDS = 64800
-OS_START_CONFIRM_SECONDS = 15  # how long a station may take to report that it is running
+OS_START_CONFIRM_SECONDS = 30  # how long a station may take to report that it is running (it is polled)
+OS_CLOSE_CONFIRM_SECONDS = 30  # and to report that it stopped
+OPEN_CONFIRM_SECONDS = 15  # how long a switch or valve may take to report open after the command (1.8.3)
 
 
 def is_opensprinkler_station(hass: HomeAssistant, entity_id: str) -> bool:
@@ -61,6 +63,14 @@ def state_entity(hass: HomeAssistant, entity_id: str) -> str:
     return entity_id
 
 
+def opensprinkler_controller(hass: HomeAssistant, entity_id: str) -> str | None:
+    """The OpenSprinkler controller (its config entry id) a station belongs to, else None. The
+    controller runs one station at a time, so its zones must take turns (1.8.3)."""
+    if not is_opensprinkler_station(hass, entity_id):
+        return None
+    return er.async_get(hass).async_get(entity_id).config_entry_id
+
+
 def get_state(hass: HomeAssistant, entity_id: str) -> State | None:
     return hass.states.get(state_entity(hass, entity_id))
 
@@ -79,9 +89,18 @@ def is_offline(state: State | None) -> bool:
     return state is not None and state.state in OFFLINE
 
 
-async def async_open(hass: HomeAssistant, entity_id: str, run_seconds: float | None = None) -> None:
+async def async_open(
+    hass: HomeAssistant, entity_id: str, run_seconds: float | None = None, *, confirm: bool = False
+) -> None:
     """Open the valve. `run_seconds` is how long an OpenSprinkler station is run for (it needs a
-    time; ZoneFlow closes it sooner when the pulse ends); other valves ignore it."""
+    time; ZoneFlow closes it sooner when the pulse ends); other valves ignore it. `confirm`: a watering
+    pulse is only a pulse once the valve reports open: an offline valve is refused, and one that does
+    not report open within `OPEN_CONFIRM_SECONDS` is an error (1.8.3). Home Assistant silently skips
+    an unavailable entity, so without this a run would "water" a valve that never opened."""
+    if confirm and not is_opensprinkler_station(hass, entity_id):
+        before = hass.states.get(entity_id)
+        if is_offline(before):
+            raise HomeAssistantError(f"{entity_id} is {before.state}: it cannot be opened")
     if is_opensprinkler_station(hass, entity_id):
         running = state_entity(hass, entity_id)
         if running == entity_id:
@@ -107,8 +126,20 @@ async def async_open(hass: HomeAssistant, entity_id: str, run_seconds: float | N
         raise HomeAssistantError(f"{entity_id} did not start (another station running, or the controller busy?)")
     elif domain_of(entity_id) == "valve":
         await hass.services.async_call("valve", "open_valve", {"entity_id": entity_id}, blocking=True)
+        await _confirm_open(hass, entity_id, confirm)
     else:
         await hass.services.async_call("switch", "turn_on", {"entity_id": entity_id}, blocking=True)
+        await _confirm_open(hass, entity_id, confirm)
+
+
+async def _confirm_open(hass: HomeAssistant, entity_id: str, confirm: bool) -> None:
+    if not confirm or hass.states.get(entity_id) is None:
+        return
+    for _ in range(int(OPEN_CONFIRM_SECONDS / 0.5)):
+        if is_open(hass.states.get(entity_id)):
+            return
+        await asyncio.sleep(0.5)
+    raise HomeAssistantError(f"{entity_id} did not report open after the command")
 
 
 async def async_close(hass: HomeAssistant, entity_id: str) -> None:

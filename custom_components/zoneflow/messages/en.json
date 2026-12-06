@@ -67,6 +67,15 @@
       "title": "🌧️ {cycle} stopped by rain",
       "message": "Stopped after {given} of {planned} min: {rain} fell in the last 30 minutes. The next scheduled run decides again, taking this rain into account."
     },
+    "stopped_by_hold": {
+      "title": "🛑 {cycle} stopped by the weather",
+      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+    },
+    "stopped_by_hold_reason": {
+      "frost": "it is below the frost guard",
+      "rain": "the rain sensor reads wet",
+      "wind": "the wind is above the limit"
+    },
     "forecast_override": {
       "title": "⏱️ Watering despite the forecast",
       "message": "Rain kept being forecast but none has fallen in {days} days (this zone's limit is {limit} days) — watering anyway."
@@ -237,6 +246,7 @@
     "skipped_drydown": "{cycle} skipped at {time}: drying out after rain until {until}",
     "skipped_forecast": "{cycle} skipped at {time}: {rain} of rain forecast",
     "skipped_rain_credit": "{cycle} skipped at {time}: recent rain ({rain}) covers the {target} needed",
+    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
     "watered_by_rain": "{cycle} counted as done at {time}: the rain ({rain}) was more than the {target} it would give",
     "skipped_wet_fortnight": "{cycle} held at {time}: {rain} of rain in the last 14 days",
     "skipped_service": "{cycle} skipped at {time}: a service run was using the valve",
