@@ -27,6 +27,10 @@
       "title": "🚨 Ventilwächter ausgelöst",
       "message": "Das Ventil war {minutes} Minuten am Stück offen. Es wurde zum Schutz der Pflanzen geschlossen."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 Stromausfall beim Bewässern",
       "message": "Ventil oder Pumpe waren mitten im Lauf 10+ Minuten ohne Strom. Die Bewässerung wurde beendet und die Sperre aufgehoben; der nächste geplante Lauf versucht es erneut."

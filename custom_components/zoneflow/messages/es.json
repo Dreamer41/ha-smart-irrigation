@@ -27,6 +27,10 @@
       "title": "🚨 Protección de la válvula activada",
       "message": "La válvula estuvo abierta {minutes} minutos seguidos. Se ha cerrado para proteger las plantas."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 Corte de luz durante el riego",
       "message": "La válvula o la bomba se quedó sin corriente más de 10 minutos a mitad del ciclo. El riego se detuvo y se liberó el bloqueo; el próximo riego programado lo volverá a intentar."

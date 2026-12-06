@@ -378,6 +378,9 @@ VALVE_STUCK_ON_MINUTES = 150
 # so the watchdog still catches a valve that fails to close but never kills
 # a cycle that is simply doing what it was asked to.
 VALVE_STUCK_MARGIN_MINUTES = 30
+# 1.8.3: a stuck valve that did not close is told again this often, this many times (then the alert stands)
+VALVE_STUCK_RETRY_MINUTES = 5
+VALVE_STUCK_MAX_RETRIES = 3
 STALE_LOCK_MINUTES = 180
 POWER_LOSS_GRACE_MINUTES = 10
 STARTUP_GRACE_SECONDS = 120  # "delay: 00:02:00" before checking stale lock on startup

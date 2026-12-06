@@ -27,6 +27,10 @@
       "title": "🚨 Valve watchdog fired",
       "message": "The valve stayed on for {minutes} minutes in a row. It was switched off to protect the plants."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 Power loss during watering",
       "message": "The valve or pump lost power for 10+ minutes mid-cycle. Watering stopped and the lock was cleared; the next scheduled run will try again."

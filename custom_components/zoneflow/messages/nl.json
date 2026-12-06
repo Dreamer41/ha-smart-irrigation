@@ -27,6 +27,10 @@
       "title": "🚨 Klepbewaking ingegrepen",
       "message": "De klep stond {minutes} minuten achter elkaar open. Hij is dichtgezet om de planten te beschermen."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 Stroomuitval tijdens watergift",
       "message": "Klep of pomp had midden in de beurt meer dan 10 minuten geen stroom. De watergift is gestopt en het slot is vrijgegeven; de volgende geplande beurt probeert het opnieuw."

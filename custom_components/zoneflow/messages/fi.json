@@ -27,6 +27,10 @@
       "title": "🚨 Venttiilin vahti laukesi",
       "message": "Venttiili oli auki {minutes} min yhtäjaksoisesti. Se suljettiin kasvien suojaamiseksi."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Venttiilin vahtikoira laukesi, venttiili on yhä auki",
+      "message": "Venttiili oli päällä {minutes} minuuttia, eikä se vahvistanut sulkeutuneensa. ZoneFlow yrittää sulkea sen uudelleen, ja varaventtiili on suljettu. Tarkista venttiili."
+    },
     "power_loss": {
       "title": "🚨 Sähkökatko kastelun aikana",
       "message": "Venttiili tai pumppu oli ilman virtaa yli 10 min kesken kastelun. Kastelu keskeytettiin ja lukko vapautettiin; seuraava ajastettu kastelu yrittää uudelleen."

@@ -27,6 +27,10 @@
       "title": "🚨 阀门看门狗已触发",
       "message": "阀门连续开启了 {minutes} 分钟，已被关闭以保护植物。"
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 浇水时断电",
       "message": "阀门或水泵在浇水中途断电超过 10 分钟。浇水已停止，灌溉锁已清除；下一次计划运行时会重试。"

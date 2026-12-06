@@ -27,6 +27,10 @@
       "title": "🚨 Ventilvakten grep inn",
       "message": "Ventilen var åpen i {minutes} minutter i strekk. Den ble slått av for å beskytte plantene."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 Strømbrudd under vanning",
       "message": "Ventilen eller pumpen var uten strøm i 10+ minutter midt i syklusen. Vanningen stoppet og låsen ble nullstilt; neste planlagte kjøring prøver igjen."

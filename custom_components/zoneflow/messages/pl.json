@@ -27,6 +27,10 @@
       "title": "🚨 Zadziałało zabezpieczenie zaworu",
       "message": "Zawór był otwarty przez {minutes} min bez przerwy. Zamknięto go, aby chronić rośliny."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 Zanik zasilania podczas podlewania",
       "message": "Zawór lub pompa straciły zasilanie na ponad 10 minut w trakcie cyklu. Podlewanie przerwano i zdjęto blokadę; następne zaplanowane podlewanie spróbuje ponownie."

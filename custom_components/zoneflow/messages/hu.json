@@ -27,6 +27,10 @@
       "title": "🚨 Szelepfelügyelet beavatkozott",
       "message": "A szelep {minutes} percig folyamatosan nyitva volt. A rendszer a növények védelmében elzárta."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 Áramkimaradás öntözés közben",
       "message": "A szelep vagy a szivattyú öntözés közben 10+ percig áram nélkül maradt. Az öntözés leállt, a zárolás feloldva; a következő ütemezett öntözés újra megpróbálja."

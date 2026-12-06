@@ -27,6 +27,10 @@
       "title": "🚨 Zasiahol strážca ventilu",
       "message": "Ventil zostal zapnutý bez prestávky {minutes} min. Bol vypnutý, aby sa ochránili rastliny."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 Výpadok prúdu počas zálievky",
       "message": "Ventil alebo čerpadlo boli uprostred cyklu 10+ minút bez prúdu. Zálievka sa zastavila a zámok bol uvoľnený; ďalšie plánované spustenie to skúsi znova."

@@ -27,6 +27,10 @@
       "title": "🚨 Sécurité de la vanne déclenchée",
       "message": "La vanne est restée ouverte {minutes} minutes d'affilée. Elle a été fermée pour protéger les plantes."
     },
+    "valve_watchdog_still_open": {
+      "title": "🚨 Valve watchdog fired, the valve is still open",
+      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+    },
     "power_loss": {
       "title": "🚨 Coupure de courant pendant l'arrosage",
       "message": "La vanne ou la pompe a perdu le courant pendant plus de 10 minutes en plein cycle. L'arrosage est arrêté et le verrou libéré ; le prochain arrosage programmé réessaiera."

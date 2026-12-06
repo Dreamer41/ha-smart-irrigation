@@ -10,11 +10,17 @@ own, and errors are raised to the caller, exactly as the switch-only code did.
 from __future__ import annotations
 
 import asyncio
+import logging
 import math
 
 from homeassistant.core import HomeAssistant, State
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
+
+_LOGGER = logging.getLogger(__name__)
+
+# 1.8.3: a safety path must never wait for ever on one device that does not answer.
+DEVICE_CALL_TIMEOUT_SECONDS = 30
 
 OFFLINE = ("unavailable", "unknown")
 # A valve entity that is moving (opening or closing) may let water through: it counts as open.
@@ -112,3 +118,15 @@ async def async_close(hass: HomeAssistant, entity_id: str) -> None:
         await hass.services.async_call("valve", "close_valve", {"entity_id": entity_id}, blocking=True)
     else:
         await hass.services.async_call("switch", "turn_off", {"entity_id": entity_id}, blocking=True)
+
+
+async def async_close_bounded(hass: HomeAssistant, entity_id: str) -> bool:
+    """Close the valve for a safety path, giving the device `DEVICE_CALL_TIMEOUT_SECONDS`. True when
+    the call returned; False when it raised or did not answer in time (the caller then checks the
+    valve's state and goes on with the rest of the safety work either way)."""
+    try:
+        await asyncio.wait_for(async_close(hass, entity_id), DEVICE_CALL_TIMEOUT_SECONDS)
+        return True
+    except Exception as err:  # noqa: BLE001 - a device may raise anything; a timeout is one of them
+        _LOGGER.warning("Closing %s did not complete (%s)", entity_id, type(err).__name__)
+        return False

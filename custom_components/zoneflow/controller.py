@@ -197,6 +197,8 @@ from .const import (
     SERVICE_RUN_BUTTON_MINUTES,
     SOIL_WET_STOP,
     VALVE_STUCK_MARGIN_MINUTES,
+    VALVE_STUCK_MAX_RETRIES,
+    VALVE_STUCK_RETRY_MINUTES,
     VALVE_STUCK_ON_MINUTES,
     RAIN_MAX_PLAUSIBLE_JUMP_MM,
     RAIN_RATE_MAX_GAP_SECONDS,
@@ -375,6 +377,7 @@ class ZoneFlowController:
         self._unsubs: list[Any] = []
         self._valve_stuck_cancel = None
         self._crop_seasons: dict[str, CropSeason] = {}  # data/crop_kc.json, loaded in async_setup
+        self._valve_stuck_retries = 0
         self._valve_stuck_fired = False  # the watchdog fired and the valve has not reported closed since
         self._valve_open_since = None  # when the valve first opened (or began to), for the stuck-valve watchdog
         self._power_loss_cancel = None
@@ -2981,6 +2984,7 @@ class ZoneFlowController:
         else:
             self._valve_open_since = None
             self._valve_stuck_fired = False
+            self._valve_stuck_retries = 0
         if not zone_valve.is_open(new_state) and new_state.state == "unavailable":
             fire_at = new_state.last_changed + timedelta(minutes=POWER_LOSS_GRACE_MINUTES)
             self._power_loss_cancel = async_track_point_in_time(self.hass, self._on_power_loss, fire_at)
@@ -3011,23 +3015,35 @@ class ZoneFlowController:
 
     async def _fire_valve_stuck(self) -> None:
         limit = getattr(self, "_valve_stuck_limit_armed", VALVE_STUCK_ON_MINUTES)
-        try:
-            await zone_valve.async_close(self.hass, self.valve_entity)
-        except Exception:  # noqa: BLE001 - a device may raise anything; the abort and the alert still go out
-            _LOGGER.exception("%s: the stuck-valve close command failed", self.entry.title)
         await self._set_abort(True)
         await self._set_lock(False)
-        if (master := self._master()) is not None:
-            # A valve open far too long: cut the water behind it too, whether or not it obeyed.
-            await master.async_emergency_close(self, master_valve.REASON_VALVE_STUCK, stop_caller=False)
+        # The zone valve and the backup valve are closed together, each with a time limit: one device
+        # that never answers must not hold the other, or the alert (1.8.3).
+        master = self._master()
+        await asyncio.gather(
+            zone_valve.async_close_bounded(self.hass, self.valve_entity),
+            master.async_emergency_close(self, master_valve.REASON_VALVE_STUCK, stop_caller=False)
+            if master is not None
+            else asyncio.sleep(0),
+            return_exceptions=True,
+        )
+        closed = await self._valve_confirmed_closed(self.valve_entity)
+        if not closed and self._valve_stuck_retries < VALVE_STUCK_MAX_RETRIES:
+            # Still open: tell it again in a few minutes rather than leaving it to a person.
+            self._valve_stuck_retries += 1
+            if self._valve_stuck_cancel:
+                self._valve_stuck_cancel()
+            self._valve_stuck_cancel = async_track_point_in_time(
+                self.hass, self._on_valve_stuck, dt_util.utcnow() + timedelta(minutes=VALVE_STUCK_RETRY_MINUTES)
+            )
         await self._log_event(
-            event_type="Valve Stuck Watchdog Fired",
+            event_type="Valve Stuck Watchdog Fired" if closed else "Valve Stuck Watchdog: Still Open",
             status="CRITICAL",
             target_mm=0.0,
             deducted_mm=0.0,
             runtime=int(limit),
             notify_phone=True,
-            message="valve_watchdog",
+            message="valve_watchdog" if closed else "valve_watchdog_still_open",
             params={"minutes": f"{limit:.0f}"},
             level=LEVEL_WARNING,
             always_notify=True,  # water may have run unattended: even with Notifications off
@@ -3057,7 +3073,7 @@ class ZoneFlowController:
     async def _on_power_restore(self, new_state: State) -> None:
         """Port of avocado_power_restore_check."""
         if zone_valve.is_open(new_state):
-            await zone_valve.async_close(self.hass, self.valve_entity)
+            await zone_valve.async_close_bounded(self.hass, self.valve_entity)
             await self._log_event(
                 event_type="Power Restore Anomaly",
                 status="CRITICAL",
@@ -4220,6 +4236,10 @@ class ZoneFlowController:
             self._expected_pulse_minutes = None
             overlap = await self._overlap_with_next_zone(kind) if index == count else 0.0
             await zone_valve.async_close(self.hass, valve)
+            if not await self._valve_confirmed_closed(valve):
+                # A close that was accepted but not obeyed is an error (keeps the lock, alerts, closes
+                # again), not a finished pulse (1.8.3). Same as a paused or stopped pulse.
+                raise HomeAssistantError(f"{valve} did not confirm it closed")
             if flow_pulse:
                 self._end_pulse(limit_minutes, full=False)  # the time it was really open, up to the limit
                 self._flow_close_l = self._flow.litres(dt_util.utcnow().timestamp())
@@ -5724,9 +5744,18 @@ class ZoneFlowController:
 
     async def reset_lock(self) -> None:
         """Manual emergency reset (button/service), not time-gated. Also
-        ends a service run, so the valve doesn't keep running unlocked."""
+        stops a run that is going (service run, scheduled run, deep soak, test pulse), so the
+        valve doesn't keep running unlocked."""
         if self._service_active:
             self._service_stop.set()
+        if self._runs:
+            # A scheduled run, a deep soak or a test pulse is going: stop it first (it closes its
+            # valve and ends), so the valve is never left running with the lock cleared (1.8.3).
+            await self._set_abort(True)
+        for _ in range(int(CYCLE_STOP_TIMEOUT_SECONDS / 0.25)):
+            if not (self._runs or self._service_active):
+                break
+            await asyncio.sleep(0.25)
         await self.greenhouse.async_reset_mist_halt()  # a halted mister too
         await self._set_lock(False)
         await self._set_abort(False)

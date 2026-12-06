@@ -221,7 +221,10 @@ class MasterValve:
         already = self.latched
         for zone in self.zones():
             zone.store.state.master_valve_latch = reason
-        await self._close()
+        try:
+            await asyncio.wait_for(self._close(), zone_valve.DEVICE_CALL_TIMEOUT_SECONDS)
+        except Exception as err:  # noqa: BLE001 - the run behind it is stopped and the alert goes out whatever the device does
+            _LOGGER.warning("Closing the master valve %s did not complete (%s)", self.entity_id, type(err).__name__)
         holders = [z for z in (self._zone(e) for e in list(self.holders)) if z is not None]
         self.holders.clear()
         for zone in holders:
