@@ -28,8 +28,8 @@
       "message": "A válvula ficou aberta {minutes} minutos seguidos. Foi fechada para proteger as plantas."
     },
     "valve_watchdog_still_open": {
-      "title": "🚨 Valve watchdog fired, the valve is still open",
-      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+      "title": "🚨 O vigia da válvula atuou, a válvula ainda está aberta",
+      "message": "A válvula ficou aberta {minutes} minutos e não confirmou o fecho. O ZoneFlow tenta de novo e qualquer válvula de reserva está fechada. Verifique a válvula."
     },
     "power_loss": {
       "title": "🚨 Falha de energia durante a rega",
@@ -68,13 +68,13 @@
       "message": "Parou após {given} de {planned} min: caíram {rain} nos últimos 30 minutos. A próxima rega agendada decide de novo, contando com esta chuva."
     },
     "stopped_by_hold": {
-      "title": "🛑 {cycle} stopped by the weather",
-      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+      "title": "🛑 {cycle} parado pelo tempo",
+      "message": "Parado após {given} de {planned} min: {reason}. A próxima execução programada decide de novo."
     },
     "stopped_by_hold_reason": {
-      "frost": "it is below the frost guard",
-      "rain": "the rain sensor reads wet",
-      "wind": "the wind is above the limit"
+      "frost": "está abaixo da proteção contra geada",
+      "rain": "o sensor de chuva indica molhado",
+      "wind": "o vento está acima do limite"
     },
     "forecast_override": {
       "title": "⏱️ Rega apesar da previsão",
@@ -197,8 +197,8 @@
       "message": "A válvula mestra {valve} está fechada por segurança. {reason} Prima Reset Lock na zona depois de resolvido."
     },
     "zone_latched": {
-      "title": "⚠️ {cycle}: not started",
-      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+      "title": "⚠️ {cycle}: não iniciado",
+      "message": "A zona está fechada por segurança porque um tubo rebentado ou solto parou a última execução. Prima Reset Lock da zona depois de reparar."
     },
     "master_valve_reason": {
       "valve_not_closed": "{valve} não confirmou que fechou no fim de uma rega.",
@@ -250,7 +250,7 @@
     "skipped_drydown": "{cycle} dispensada às {time}: em secagem após a chuva até {until}",
     "skipped_forecast": "{cycle} dispensada às {time}: previsão de {rain} de chuva",
     "skipped_rain_credit": "{cycle} dispensada às {time}: a chuva recente ({rain}) cobre os {target} necessários",
-    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
+    "skipped_no_demand": "{cycle} saltado às {time}: a água necessária ({target}) é menos de um minuto de rega",
     "watered_by_rain": "{cycle} contado como feito às {time}: a chuva ({rain}) foi superior aos {target} que daria",
     "skipped_wet_fortnight": "{cycle} em espera às {time}: {rain} de chuva nos últimos 14 dias",
     "skipped_service": "{cycle} dispensada às {time}: um ciclo de manutenção usava a válvula",

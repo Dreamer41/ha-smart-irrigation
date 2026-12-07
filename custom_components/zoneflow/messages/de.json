@@ -28,8 +28,8 @@
       "message": "Das Ventil war {minutes} Minuten am Stück offen. Es wurde zum Schutz der Pflanzen geschlossen."
     },
     "valve_watchdog_still_open": {
-      "title": "🚨 Valve watchdog fired, the valve is still open",
-      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+      "title": "🚨 Ventilwächter hat ausgelöst, das Ventil ist noch offen",
+      "message": "Das Ventil blieb {minutes} Minuten offen und hat das Schließen nicht bestätigt. ZoneFlow versucht es erneut und ein Ersatzventil ist geschlossen. Bitte das Ventil prüfen."
     },
     "power_loss": {
       "title": "🚨 Stromausfall beim Bewässern",
@@ -68,13 +68,13 @@
       "message": "Gestoppt nach {given} von {planned} min: In den letzten 30 Minuten fielen {rain}. Der nächste geplante Lauf entscheidet neu und berücksichtigt diesen Regen."
     },
     "stopped_by_hold": {
-      "title": "🛑 {cycle} stopped by the weather",
-      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+      "title": "🛑 {cycle} wegen des Wetters gestoppt",
+      "message": "Nach {given} von {planned} Min gestoppt: {reason}. Der nächste geplante Lauf entscheidet neu."
     },
     "stopped_by_hold_reason": {
-      "frost": "it is below the frost guard",
-      "rain": "the rain sensor reads wet",
-      "wind": "the wind is above the limit"
+      "frost": "es ist unter dem Frostschutz",
+      "rain": "der Regensensor meldet nass",
+      "wind": "der Wind liegt über dem Grenzwert"
     },
     "forecast_override": {
       "title": "⏱️ Bewässerung trotz Vorhersage",
@@ -197,8 +197,8 @@
       "message": "Das Hauptventil {valve} ist zur Sicherheit geschlossen. {reason} Drücke an der Zone Reset Lock, sobald es behoben ist."
     },
     "zone_latched": {
-      "title": "⚠️ {cycle}: not started",
-      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+      "title": "⚠️ {cycle}: nicht gestartet",
+      "message": "Die Zone ist aus Sicherheitsgründen geschlossen, weil ein Rohrbruch oder eine lose Leitung ihren letzten Lauf gestoppt hat. Nach der Reparatur bei der Zone Reset Lock drücken."
     },
     "master_valve_reason": {
       "valve_not_closed": "{valve} hat am Ende einer Bewässerung nicht bestätigt, dass es zu ist.",
@@ -250,7 +250,7 @@
     "skipped_drydown": "{cycle} um {time} übersprungen: Abtrocknen nach Regen bis {until}",
     "skipped_forecast": "{cycle} um {time} übersprungen: {rain} Regen vorhergesagt",
     "skipped_rain_credit": "{cycle} um {time} übersprungen: Der Regen der letzten Tage ({rain}) deckt die nötigen {target}",
-    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
+    "skipped_no_demand": "{cycle} um {time} übersprungen: Der Wasserbedarf ({target}) ist weniger als eine Minute Bewässerung",
     "watered_by_rain": "{cycle} um {time} als erledigt gezählt: der Regen ({rain}) war mehr als die {target}, die sie gäbe",
     "skipped_wet_fortnight": "{cycle} um {time} zurückgestellt: {rain} Regen in den letzten 14 Tagen",
     "skipped_service": "{cycle} um {time} übersprungen: Ein Wartungslauf nutzte das Ventil",

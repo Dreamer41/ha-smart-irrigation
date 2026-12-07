@@ -28,8 +28,8 @@
       "message": "Zawór był otwarty przez {minutes} min bez przerwy. Zamknięto go, aby chronić rośliny."
     },
     "valve_watchdog_still_open": {
-      "title": "🚨 Valve watchdog fired, the valve is still open",
-      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+      "title": "🚨 Strażnik zaworu zadziałał, zawór nadal jest otwarty",
+      "message": "Zawór był otwarty przez {minutes} minut i nie potwierdził zamknięcia. ZoneFlow próbuje ponownie, a ewentualny zawór zapasowy jest zamknięty. Sprawdź zawór."
     },
     "power_loss": {
       "title": "🚨 Zanik zasilania podczas podlewania",
@@ -68,13 +68,13 @@
       "message": "Przerwano po {given} z {planned} min: w ostatnich 30 minutach spadło {rain}. Następne zaplanowane podlewanie zdecyduje ponownie, uwzględniając ten deszcz."
     },
     "stopped_by_hold": {
-      "title": "🛑 {cycle} stopped by the weather",
-      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+      "title": "🛑 {cycle} zatrzymane z powodu pogody",
+      "message": "Zatrzymano po {given} z {planned} min: {reason}. Następny zaplanowany przebieg zdecyduje ponownie."
     },
     "stopped_by_hold_reason": {
-      "frost": "it is below the frost guard",
-      "rain": "the rain sensor reads wet",
-      "wind": "the wind is above the limit"
+      "frost": "temperatura jest poniżej ochrony przed mrozem",
+      "rain": "czujnik deszczu pokazuje mokro",
+      "wind": "wiatr jest powyżej limitu"
     },
     "forecast_override": {
       "title": "⏱️ Podlewanie mimo prognozy",
@@ -197,8 +197,8 @@
       "message": "Zawór główny {valve} jest zamknięty dla bezpieczeństwa. {reason} Po naprawie naciśnij Reset Lock w strefie."
     },
     "zone_latched": {
-      "title": "⚠️ {cycle}: not started",
-      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+      "title": "⚠️ {cycle}: nie uruchomiono",
+      "message": "Strefa jest zamknięta ze względów bezpieczeństwa, bo pęknięta lub poluzowana rura zatrzymała ostatni przebieg. Po naprawie naciśnij Reset Lock strefy."
     },
     "master_valve_reason": {
       "valve_not_closed": "{valve} nie potwierdził zamknięcia na końcu podlewania.",
@@ -250,7 +250,7 @@
     "skipped_drydown": "{cycle}: pominięto o {time} – gleba przesycha po deszczu do {until}",
     "skipped_forecast": "{cycle}: pominięto o {time} – prognoza deszczu {rain}",
     "skipped_rain_credit": "{cycle}: pominięto o {time} – niedawny deszcz ({rain}) pokrywa potrzebne {target}",
-    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
+    "skipped_no_demand": "{cycle} pominięte o {time}: potrzebna woda ({target}) to mniej niż minuta podlewania",
     "watered_by_rain": "{cycle} zaliczone jako wykonane o {time}: deszcz ({rain}) był większy niż {target}, które by dało",
     "skipped_wet_fortnight": "{cycle}: wstrzymano o {time} – deszcz w ostatnich 14 dniach: {rain}",
     "skipped_service": "{cycle}: pominięto o {time} – zawór był zajęty przez uruchomienie serwisowe",

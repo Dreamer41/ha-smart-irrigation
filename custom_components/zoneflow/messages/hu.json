@@ -28,8 +28,8 @@
       "message": "A szelep {minutes} percig folyamatosan nyitva volt. A rendszer a növények védelmében elzárta."
     },
     "valve_watchdog_still_open": {
-      "title": "🚨 Valve watchdog fired, the valve is still open",
-      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+      "title": "🚨 A szelepőr beavatkozott, a szelep még nyitva van",
+      "message": "A szelep {minutes} percig nyitva maradt, és nem jelezte vissza a zárást. A ZoneFlow újra próbálkozik, és a tartalék szelep zárva van. Kérjük, ellenőrizze a szelepet."
     },
     "power_loss": {
       "title": "🚨 Áramkimaradás öntözés közben",
@@ -68,13 +68,13 @@
       "message": "Leállt {given} min után (tervezett: {planned} min): az elmúlt 30 percben {rain} eső esett. A következő ütemezett öntözés ezt az esőt is figyelembe véve dönt újra."
     },
     "stopped_by_hold": {
-      "title": "🛑 {cycle} stopped by the weather",
-      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+      "title": "🛑 {cycle} leállítva az időjárás miatt",
+      "message": "Leállítva {given} / {planned} perc után: {reason}. A következő ütemezett futás újra dönt."
     },
     "stopped_by_hold_reason": {
-      "frost": "it is below the frost guard",
-      "rain": "the rain sensor reads wet",
-      "wind": "the wind is above the limit"
+      "frost": "a hőmérséklet a fagyvédelmi határ alatt van",
+      "rain": "az esőérzékelő nedvest jelez",
+      "wind": "a szél a határ felett van"
     },
     "forecast_override": {
       "title": "⏱️ Öntözés az előrejelzés ellenére",
@@ -197,8 +197,8 @@
       "message": "A(z) {valve} főszelep biztonsági okból zárva van. {reason} A javítás után nyomja meg a zóna Reset Lock gombját."
     },
     "zone_latched": {
-      "title": "⚠️ {cycle}: not started",
-      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+      "title": "⚠️ {cycle}: nem indult el",
+      "message": "A zóna biztonsági okból zárva van, mert egy elszakadt vagy meglazult cső leállította az utolsó futását. A javítás után nyomja meg a zóna Reset Lock gombját."
     },
     "master_valve_reason": {
       "valve_not_closed": "{valve} egy öntözés végén nem jelezte, hogy bezárt.",
@@ -250,7 +250,7 @@
     "skipped_drydown": "{cycle} kihagyva ({time}): száradás eső után, eddig: {until}",
     "skipped_forecast": "{cycle} kihagyva ({time}): {rain} eső várható",
     "skipped_rain_credit": "{cycle} kihagyva ({time}): a friss eső ({rain}) fedezi a szükséges {target} mennyiséget",
-    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
+    "skipped_no_demand": "{cycle} kihagyva ekkor: {time}: a szükséges víz ({target}) kevesebb mint egy perc öntözés",
     "watered_by_rain": "{cycle} elvégzettnek számít ekkor: {time}: az eső ({rain}) több volt, mint a {target}, amit adna",
     "skipped_wet_fortnight": "{cycle} visszatartva ({time}): {rain} eső az elmúlt 14 napban",
     "skipped_service": "{cycle} kihagyva ({time}): szervizfuttatás használta a szelepet",

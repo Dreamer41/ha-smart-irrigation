@@ -28,8 +28,8 @@
       "message": "阀门连续开启了 {minutes} 分钟，已被关闭以保护植物。"
     },
     "valve_watchdog_still_open": {
-      "title": "🚨 Valve watchdog fired, the valve is still open",
-      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+      "title": "🚨 阀门看门狗已触发，阀门仍然开着",
+      "message": "阀门已开着 {minutes} 分钟，且未确认关闭。ZoneFlow 正在重试，备用阀门已关闭。请检查阀门。"
     },
     "power_loss": {
       "title": "🚨 浇水时断电",
@@ -68,13 +68,13 @@
       "message": "计划 {planned} 分钟，运行 {given} 分钟后停止：过去 30 分钟降雨 {rain}。下一次计划运行时会把这场雨考虑在内重新判断。"
     },
     "stopped_by_hold": {
-      "title": "🛑 {cycle} stopped by the weather",
-      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+      "title": "🛑 {cycle} 因天气停止",
+      "message": "在 {given}/{planned} 分钟后停止：{reason}。下一次计划运行会重新判断。"
     },
     "stopped_by_hold_reason": {
-      "frost": "it is below the frost guard",
-      "rain": "the rain sensor reads wet",
-      "wind": "the wind is above the limit"
+      "frost": "气温低于防冻设定",
+      "rain": "雨水传感器显示潮湿",
+      "wind": "风速超过限值"
     },
     "forecast_override": {
       "title": "⏱️ 不顾预报照常浇水",
@@ -197,8 +197,8 @@
       "message": "总阀 {valve} 已出于安全关闭。{reason}修复后请在该区域按下 Reset Lock。"
     },
     "zone_latched": {
-      "title": "⚠️ {cycle}: not started",
-      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+      "title": "⚠️ {cycle}：未启动",
+      "message": "由于爆裂或松脱的水管中止了上次运行，该区域已出于安全原因关闭。修好后请按该区域的 Reset Lock。"
     },
     "master_valve_reason": {
       "valve_not_closed": "{valve} 在浇水结束时未确认已关闭。",
@@ -250,7 +250,7 @@
     "skipped_drydown": "{cycle}已于 {time} 跳过：雨后晾干至 {until}",
     "skipped_forecast": "{cycle}已于 {time} 跳过：预报降雨 {rain}",
     "skipped_rain_credit": "{cycle}已于 {time} 跳过：近期降雨（{rain}）已满足所需的 {target}",
-    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
+    "skipped_no_demand": "{cycle} 于 {time} 跳过：所需水量（{target}）不足一分钟的浇水量",
     "watered_by_rain": "{cycle}已于 {time} 计为完成:降雨({rain})超过了它本应给出的 {target}",
     "skipped_wet_fortnight": "{cycle}已于 {time} 暂缓：过去 14 天降雨 {rain}",
     "skipped_service": "{cycle}已于 {time} 跳过：维护运行正在使用阀门",

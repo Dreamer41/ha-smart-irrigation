@@ -28,8 +28,8 @@
       "message": "Ventil zostal zapnutý bez prestávky {minutes} min. Bol vypnutý, aby sa ochránili rastliny."
     },
     "valve_watchdog_still_open": {
-      "title": "🚨 Valve watchdog fired, the valve is still open",
-      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+      "title": "🚨 Strážca ventilu zasiahol, ventil je stále otvorený",
+      "message": "Ventil zostal otvorený {minutes} minút a nepotvrdil zatvorenie. ZoneFlow to skúša znova a prípadný záložný ventil je zatvorený. Skontrolujte ventil."
     },
     "power_loss": {
       "title": "🚨 Výpadok prúdu počas zálievky",
@@ -68,13 +68,13 @@
       "message": "Zastavené po {given} z {planned} min: za posledných 30 minút napršalo {rain}. Ďalšie plánované spustenie rozhodne znova a tento dážď započíta."
     },
     "stopped_by_hold": {
-      "title": "🛑 {cycle} stopped by the weather",
-      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+      "title": "🛑 {cycle} zastavené kvôli počasiu",
+      "message": "Zastavené po {given} z {planned} min: {reason}. Ďalší naplánovaný beh rozhodne znova."
     },
     "stopped_by_hold_reason": {
-      "frost": "it is below the frost guard",
-      "rain": "the rain sensor reads wet",
-      "wind": "the wind is above the limit"
+      "frost": "je pod ochranou proti mrazu",
+      "rain": "dažďový senzor hlási mokro",
+      "wind": "vietor je nad limitom"
     },
     "forecast_override": {
       "title": "⏱️ Zálievka napriek predpovedi",
@@ -197,8 +197,8 @@
       "message": "Hlavný ventil {valve} je z bezpečnostných dôvodov zatvorený. {reason} Po oprave stlačte na zóne Reset Lock."
     },
     "zone_latched": {
-      "title": "⚠️ {cycle}: not started",
-      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+      "title": "⚠️ {cycle}: nespustené",
+      "message": "Zóna je z bezpečnostných dôvodov zatvorená, pretože prasknutá alebo uvoľnená rúra zastavila jej posledný beh. Po oprave stlačte pri zóne Reset Lock."
     },
     "master_valve_reason": {
       "valve_not_closed": "{valve} na konci zálievky nepotvrdil zatvorenie.",
@@ -250,7 +250,7 @@
     "skipped_drydown": "{cycle}: vynechané o {time}, pôda po daždi vysychá do {until}",
     "skipped_forecast": "{cycle}: vynechané o {time}, predpoveď dažďa {rain}",
     "skipped_rain_credit": "{cycle}: vynechané o {time}, nedávny dážď ({rain}) pokryl potrebných {target}",
-    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
+    "skipped_no_demand": "{cycle} preskočené o {time}: potrebná voda ({target}) je menej ako minúta polievania",
     "watered_by_rain": "{cycle} započítané ako hotové o {time}: dážď ({rain}) bol väčší ako {target}, ktoré by dalo",
     "skipped_wet_fortnight": "{cycle}: pozdržané o {time}, za posledných 14 dní napršalo {rain}",
     "skipped_service": "{cycle}: vynechané o {time}, ventil používal servisný chod",

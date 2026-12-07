@@ -4,6 +4,28 @@ All notable changes to this project are documented here.
 
 For detailed release notes and upgrade instructions, see the **docs/** folder for each version.
 
+## [1.8.3] — Safer valves, steadier rain
+
+### Fixed
+
+- **A valve that never opened is no longer counted as watering.** A pulse now waits up to 15 seconds for the valve to report open. A valve that is offline, or does not open, ends the run with an error instead of logging a watering that did not happen. An offline valve no longer closes the shared master valve for the other zones either.
+- **A valve that will not close is chased.** The stuck-valve alert closes the zone valve and the master valve together, each with a 30 second limit, tries again every 5 minutes (up to 3 times) and says so when the valve is still open. A valve that accepts the close command but stays open at the end of a pulse is now an error that keeps the lock, not a finished pulse.
+- **Reset Lock stops a running run.** A scheduled run, a deep soak or a test pulse is stopped and its valve closed before the lock is cleared. The cleared burst-pipe latch is saved straight away.
+- **A short loss of the valve's connection during a pulse** no longer makes ZoneFlow close a valve that is still watering, and a reload no longer loses a master valve closed for safety.
+- **Zones on one OpenSprinkler controller take turns** automatically, as the controller runs one station at a time.
+- **Rain that fell while Home Assistant was off is counted** when it starts again, instead of only at the gauge's next tip, so a zone does not water straight after a storm it slept through.
+- **Rain, frost and wind stop a run between pulses.** A rain sensor that turns wet, frost, or wind above the limit now stops the rest of a scheduled run (logged as "Stopped"). Pressing Run now is still your decision and is not held by rain or wind.
+- **A dead rain sensor is reported.** A binary rain sensor that stays unavailable gets a repair, like the other sensors.
+- **A drizzle too small to count** no longer keeps the dry-spell forecast override switched off.
+- **A rain gauge reading above 150 mm in one step is ignored** (it was 500 mm), so a glitch cannot mark the zone as watered by rain.
+- **A zone with no master valve stays closed after "Flow Too High"** until you press Reset Lock, as a zone with a master valve already did.
+- **"Rain credit sufficient" is said only when rain covers the need.** When the water needed is just under a minute of watering, the log now says so.
+- **Old rain readings take less space.** Readings older than a day are kept ten minutes apart; the rain windows are unchanged.
+
+### Upgrading
+
+Nothing to do. The zone file gains one field (the burst-pipe latch); an older file loads as before. New messages are in English and Finnish first, and in the other languages as translated texts.
+
 ## [1.8.2] — OpenSprinkler stations
 
 ### Added

@@ -28,8 +28,8 @@
       "message": "Клапан був відкритий {minutes} хв поспіль. Його вимкнено, щоб захистити рослини."
     },
     "valve_watchdog_still_open": {
-      "title": "🚨 Valve watchdog fired, the valve is still open",
-      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+      "title": "🚨 Спрацював контроль клапана, клапан досі відкритий",
+      "message": "Клапан залишався відкритим {minutes} хв і не підтвердив закриття. ZoneFlow пробує знову, резервний клапан закритий. Перевірте клапан."
     },
     "power_loss": {
       "title": "🚨 Зникло живлення під час поливу",
@@ -68,13 +68,13 @@
       "message": "Зупинено після {given} з {planned} хв: за останні 30 хвилин випало {rain}. Наступний запуск за розкладом вирішить знову з урахуванням цього дощу."
     },
     "stopped_by_hold": {
-      "title": "🛑 {cycle} stopped by the weather",
-      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+      "title": "🛑 {cycle} зупинено через погоду",
+      "message": "Зупинено після {given} із {planned} хв: {reason}. Наступний запланований запуск вирішить заново."
     },
     "stopped_by_hold_reason": {
-      "frost": "it is below the frost guard",
-      "rain": "the rain sensor reads wet",
-      "wind": "the wind is above the limit"
+      "frost": "температура нижча за поріг захисту від заморозків",
+      "rain": "датчик дощу показує «мокро»",
+      "wind": "вітер вищий за межу"
     },
     "forecast_override": {
       "title": "⏱️ Полив попри прогноз",
@@ -197,8 +197,8 @@
       "message": "Головний клапан {valve} закрито для безпеки. {reason} Після усунення натисніть Reset Lock у зоні."
     },
     "zone_latched": {
-      "title": "⚠️ {cycle}: not started",
-      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+      "title": "⚠️ {cycle}: не запущено",
+      "message": "Зона закрита з міркувань безпеки: лопнула або відійшла труба зупинила її останній запуск. Після ремонту натисніть Reset Lock біля зони."
     },
     "master_valve_reason": {
       "valve_not_closed": "{valve} не підтвердив закриття наприкінці поливу.",
@@ -250,7 +250,7 @@
     "skipped_drydown": "{cycle} пропущено о {time}: ґрунт підсихає після дощу до {until}",
     "skipped_forecast": "{cycle} пропущено о {time}: прогнозують {rain} дощу",
     "skipped_rain_credit": "{cycle} пропущено о {time}: недавній дощ ({rain}) покриває потрібні {target}",
-    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
+    "skipped_no_demand": "{cycle} пропущено о {time}: потрібна кількість води ({target}) менша за хвилину поливу",
     "watered_by_rain": "{cycle} зараховано як виконаний о {time}: дощ ({rain}) перевищив {target}, які він дав би",
     "skipped_wet_fortnight": "{cycle} відкладено о {time}: за останні 14 днів випало {rain} дощу",
     "skipped_service": "{cycle} пропущено о {time}: клапан був зайнятий сервісним запуском",

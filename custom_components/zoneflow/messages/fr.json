@@ -28,8 +28,8 @@
       "message": "La vanne est restée ouverte {minutes} minutes d'affilée. Elle a été fermée pour protéger les plantes."
     },
     "valve_watchdog_still_open": {
-      "title": "🚨 Valve watchdog fired, the valve is still open",
-      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+      "title": "🚨 Le gardien de vanne est intervenu, la vanne est encore ouverte",
+      "message": "La vanne est restée ouverte {minutes} minutes sans confirmer sa fermeture. ZoneFlow réessaie et toute vanne de secours est fermée. Vérifiez la vanne."
     },
     "power_loss": {
       "title": "🚨 Coupure de courant pendant l'arrosage",
@@ -68,13 +68,13 @@
       "message": "Arrêté après {given} min sur {planned} : {rain} tombés ces 30 dernières minutes. Le prochain arrosage programmé décidera à nouveau en tenant compte de cette pluie."
     },
     "stopped_by_hold": {
-      "title": "🛑 {cycle} stopped by the weather",
-      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+      "title": "🛑 {cycle} arrêté à cause de la météo",
+      "message": "Arrêté après {given} sur {planned} min : {reason}. Le prochain passage prévu décidera à nouveau."
     },
     "stopped_by_hold_reason": {
-      "frost": "it is below the frost guard",
-      "rain": "the rain sensor reads wet",
-      "wind": "the wind is above the limit"
+      "frost": "la température est sous la protection antigel",
+      "rain": "le capteur de pluie indique mouillé",
+      "wind": "le vent dépasse la limite"
     },
     "forecast_override": {
       "title": "⏱️ Arrosage malgré la prévision",
@@ -197,8 +197,8 @@
       "message": "La vanne maîtresse {valve} est fermée par sécurité. {reason} Appuyez sur Reset Lock dans la zone une fois le problème réglé."
     },
     "zone_latched": {
-      "title": "⚠️ {cycle}: not started",
-      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+      "title": "⚠️ {cycle} : non démarré",
+      "message": "La zone est fermée par sécurité car un tuyau cassé ou mal fixé a arrêté son dernier passage. Appuyez sur Reset Lock de la zone une fois réparé."
     },
     "master_valve_reason": {
       "valve_not_closed": "{valve} n'a pas confirmé sa fermeture à la fin d'un arrosage.",
@@ -250,7 +250,7 @@
     "skipped_drydown": "{cycle} sauté à {time} : ressuyage après la pluie jusqu'au {until}",
     "skipped_forecast": "{cycle} sauté à {time} : {rain} de pluie prévus",
     "skipped_rain_credit": "{cycle} sauté à {time} : la pluie récente ({rain}) couvre les {target} nécessaires",
-    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
+    "skipped_no_demand": "{cycle} ignoré à {time} : l'eau nécessaire ({target}) représente moins d'une minute d'arrosage",
     "watered_by_rain": "{cycle} comptabilisé comme fait à {time} : la pluie ({rain}) a dépassé les {target} qu'il aurait donnés",
     "skipped_wet_fortnight": "{cycle} non lancé à {time} : {rain} de pluie sur 14 jours",
     "skipped_service": "{cycle} sauté à {time} : un test de maintenance utilisait la vanne",

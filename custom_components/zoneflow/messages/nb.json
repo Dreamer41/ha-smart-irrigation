@@ -28,8 +28,8 @@
       "message": "Ventilen var åpen i {minutes} minutter i strekk. Den ble slått av for å beskytte plantene."
     },
     "valve_watchdog_still_open": {
-      "title": "🚨 Valve watchdog fired, the valve is still open",
-      "message": "The valve stayed on for {minutes} minutes and did not confirm it closed. ZoneFlow is trying again and any backup valve is closed. Please check the valve."
+      "title": "🚨 Ventilvakten grep inn, ventilen er fortsatt åpen",
+      "message": "Ventilen var åpen i {minutes} minutter og bekreftet ikke at den lukket. ZoneFlow prøver igjen, og en eventuell reserveventil er lukket. Sjekk ventilen."
     },
     "power_loss": {
       "title": "🚨 Strømbrudd under vanning",
@@ -68,13 +68,13 @@
       "message": "Stoppet etter {given} av {planned} min: {rain} har falt de siste 30 minuttene. Neste planlagte kjøring vurderer på nytt og tar med dette regnet."
     },
     "stopped_by_hold": {
-      "title": "🛑 {cycle} stopped by the weather",
-      "message": "Stopped after {given} of {planned} min: {reason}. The next scheduled run decides again."
+      "title": "🛑 {cycle} stoppet av været",
+      "message": "Stoppet etter {given} av {planned} min: {reason}. Neste planlagte kjøring avgjør på nytt."
     },
     "stopped_by_hold_reason": {
-      "frost": "it is below the frost guard",
-      "rain": "the rain sensor reads wet",
-      "wind": "the wind is above the limit"
+      "frost": "det er under frostgrensen",
+      "rain": "regnsensoren melder vått",
+      "wind": "vinden er over grensen"
     },
     "forecast_override": {
       "title": "⏱️ Vanner tross værmeldingen",
@@ -197,8 +197,8 @@
       "message": "Hovedventilen {valve} er stengt av sikkerhetshensyn. {reason} Trykk Reset Lock på sonen når det er fikset."
     },
     "zone_latched": {
-      "title": "⚠️ {cycle}: not started",
-      "message": "The zone is closed for safety because a burst or loose pipe stopped its last run. Press Reset Lock on the zone once it is fixed."
+      "title": "⚠️ {cycle}: ikke startet",
+      "message": "Sonen er lukket av sikkerhetsgrunner fordi et sprukket eller løst rør stoppet siste kjøring. Trykk Reset Lock på sonen når det er reparert."
     },
     "master_valve_reason": {
       "valve_not_closed": "{valve} bekreftet ikke at den stengte på slutten av en vanning.",
@@ -250,7 +250,7 @@
     "skipped_drydown": "{cycle} hoppet over {time}: tørker opp etter regn til {until}",
     "skipped_forecast": "{cycle} hoppet over {time}: {rain} regn er meldt",
     "skipped_rain_credit": "{cycle} hoppet over {time}: nylig regn ({rain}) dekker behovet på {target}",
-    "skipped_no_demand": "{cycle} skipped at {time}: the water needed ({target}) is less than a minute of watering",
+    "skipped_no_demand": "{cycle} hoppet over kl. {time}: vannbehovet ({target}) er mindre enn ett minutts vanning",
     "watered_by_rain": "{cycle} regnes som utført kl. {time}: regnet ({rain}) var mer enn de {target} den ville gitt",
     "skipped_wet_fortnight": "{cycle} holdt tilbake {time}: {rain} regn de siste 14 dagene",
     "skipped_service": "{cycle} hoppet over {time}: en servicekjøring brukte ventilen",
