@@ -162,8 +162,9 @@ async def test_two_weeks_of_fao56_days_raise_the_switch_offer_and_the_fix_switch
     flow = await repairs.async_create_fix_flow(hass, issue_id, issue.data)
     flow.hass = hass
     form = await flow.async_step_init()
-    assert form["type"] == "form" and form["description_placeholders"]["zone"] == c.entry.title
-    done = await flow.async_step_init({})
+    assert form["type"] == "menu" and form["description_placeholders"]["zone"] == c.entry.title
+    assert list(form["menu_options"]) == ["switch", "keep"]
+    done = await flow.async_step_switch()
     assert done["type"] == "create_entry" and c.store.state.demand_model == DEMAND_MODEL_FAO56
 
     issues.async_check(c)  # on FAO-56 now: no offer
@@ -184,10 +185,35 @@ async def test_opening_the_fao56_offer_changes_nothing_until_it_is_submitted(has
     issues.async_check(c)
     manager = hass.data["repairs"]["flow_manager"]
     form = await manager.async_init(DOMAIN, data={"issue_id": f"{c.entry.entry_id}_fao56_offer"})
-    assert form["type"] == "form"
+    assert form["type"] == "menu"
     assert c.store.state.demand_model == DEMAND_MODEL_TIERS
-    done = await manager.async_configure(form["flow_id"], {})
+    done = await manager.async_configure(form["flow_id"], {"next_step_id": "switch"})
     assert done["type"] == "create_entry" and c.store.state.demand_model == DEMAND_MODEL_FAO56
+
+
+@pytest.mark.asyncio
+async def test_keeping_the_current_model_closes_the_offer_for_good(hass):
+    from homeassistant.helpers import issue_registry as ir
+    from homeassistant.setup import async_setup_component
+
+    from custom_components.zoneflow import issues
+
+    assert await async_setup_component(hass, "repairs", {})
+    c = await _zone(hass, model=DEMAND_MODEL_TIERS)
+    c.store.state.et0_day_history = _history([4.0] * 14)
+    issues.async_check(c)
+    issue_id = f"{c.entry.entry_id}_fao56_offer"
+    manager = hass.data["repairs"]["flow_manager"]
+    menu = await manager.async_init(DOMAIN, data={"issue_id": issue_id})
+    done = await manager.async_configure(menu["flow_id"], {"next_step_id": "keep"})
+    await hass.async_block_till_done()
+    assert done["type"] == "create_entry" and c.store.state.demand_model == DEMAND_MODEL_TIERS
+    issues.async_check(c)
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
+    assert c.store.state.fao56_offer_declined is True
+    assert await hass.config_entries.async_reload(c.entry.entry_id)  # the answer is saved with the zone
+    await hass.async_block_till_done()
+    assert hass.data[DOMAIN][c.entry.entry_id].store.state.fao56_offer_declined is True
 
 
 @pytest.mark.asyncio

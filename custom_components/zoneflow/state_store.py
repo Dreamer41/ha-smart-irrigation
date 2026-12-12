@@ -176,6 +176,7 @@ class IrrigationState:
     flow_learned_runs: int = 0
     master_test_ts: float | None = None  # 1.8: the master valve's last monthly self-test
     master_test_ok: bool | None = None
+    fao56_offer_declined: bool = False  # 1.8.5: "Keep my current model" was chosen: the FAO-56 offer is not made again
     high_flow_latch: bool = False  # 1.8.3: a zone without a master valve stopped for a burst pipe stays closed until Reset Lock
     master_valve_latch: str | None = None  # 1.8: why the master valve was closed for safety (until Reset Lock)
     wetted_method: str | None = None  # 1.8: the irrigation method the Wetted Share was last set from

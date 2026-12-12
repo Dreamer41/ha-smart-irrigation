@@ -2230,7 +2230,11 @@
         "step": {
           "init": {
             "title": "Byt {zone} till FAO-56",
-            "description": "{zone} har två veckors FAO-56-dagar registrerade. Just nu vattnar den {current} i veckan enligt sin nuvarande modell; FAO-56 ger {fao56} i veckan utifrån samma två veckor (temperatur, plus fuktighet, vind och sol där du har dem). FAO-56 ger oftast mindre i fuktigt väder och mer på torra, blåsiga dagar. Byta den här zonen till FAO-56? Du kan byta tillbaka när som helst med Modell för vattenbehov."
+            "description": "{zone} har två veckors FAO-56-dagar registrerade. Just nu vattnar den {current} i veckan enligt sin nuvarande modell; FAO-56 ger {fao56} i veckan utifrån samma två veckor (temperatur, plus fuktighet, vind och sol där du har dem). FAO-56 ger oftast mindre i fuktigt väder och mer på torra, blåsiga dagar. Byta den här zonen till FAO-56? Du kan byta tillbaka när som helst med Modell för vattenbehov.",
+            "menu_options": {
+              "switch": "Byt till FAO-56",
+              "keep": "Behåll min nuvarande modell"
+            }
           }
         }
       }

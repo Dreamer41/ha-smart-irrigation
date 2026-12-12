@@ -229,6 +229,7 @@ def _check_fao56_offer(controller: ZoneFlowController) -> None:
     comparison = (
         controller.fao56_comparison()
         if controller.has_valve and controller.demand_model in (DEMAND_MODEL_TIERS, DEMAND_MODEL_ET)
+        and not controller.store.state.fao56_offer_declined
         else None
     )
     current, fao = comparison if comparison is not None else (0.0, 0.0)

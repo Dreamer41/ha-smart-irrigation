@@ -2230,7 +2230,11 @@
         "step": {
           "init": {
             "title": "Pasar {zone} a FAO-56",
-            "description": "{zone} tiene dos semanas de días FAO-56 registrados. Ahora riega {current} por semana con su modelo actual; FAO-56 da {fao56} por semana con esas mismas dos semanas (temperatura, y humedad, viento y sol donde los tengas). FAO-56 suele dar menos con tiempo húmedo y más en días secos y ventosos. ¿Pasar esta zona a FAO-56? Puedes volver cuando quieras con «Modelo de demanda de agua»."
+            "description": "{zone} tiene dos semanas de días FAO-56 registrados. Ahora riega {current} por semana con su modelo actual; FAO-56 da {fao56} por semana con esas mismas dos semanas (temperatura, y humedad, viento y sol donde los tengas). FAO-56 suele dar menos con tiempo húmedo y más en días secos y ventosos. ¿Pasar esta zona a FAO-56? Puedes volver cuando quieras con «Modelo de demanda de agua».",
+            "menu_options": {
+              "switch": "Cambiar a FAO-56",
+              "keep": "Mantener mi modelo actual"
+            }
           }
         }
       }

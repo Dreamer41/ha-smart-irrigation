@@ -2230,7 +2230,11 @@
         "step": {
           "init": {
             "title": "Vaihda {zone} FAO-56:een",
-            "description": "Vyöhykkeellä {zone} on kahden viikon FAO-56-päivät tallessa. Nyt se kastelee nykyisen mallinsa mukaan {current} viikossa; FAO-56 antaa samoista kahdesta viikosta {fao56} viikossa (lämpötila sekä kosteus, tuuli ja aurinko, kun ne ovat käytössä). FAO-56 antaa yleensä vähemmän kosteassa säässä ja enemmän kuivina, tuulisina päivinä. Vaihdetaanko tämä vyöhyke FAO-56:een? Voit vaihtaa takaisin milloin tahansa asetuksella Vedentarvemalli."
+            "description": "Vyöhykkeellä {zone} on kahden viikon FAO-56-päivät tallessa. Nyt se kastelee nykyisen mallinsa mukaan {current} viikossa; FAO-56 antaa samoista kahdesta viikosta {fao56} viikossa (lämpötila sekä kosteus, tuuli ja aurinko, kun ne ovat käytössä). FAO-56 antaa yleensä vähemmän kosteassa säässä ja enemmän kuivina, tuulisina päivinä. Vaihdetaanko tämä vyöhyke FAO-56:een? Voit vaihtaa takaisin milloin tahansa asetuksella Vedentarvemalli.",
+            "menu_options": {
+              "switch": "Vaihda FAO-56:een",
+              "keep": "Pidä nykyinen mallini"
+            }
           }
         }
       }

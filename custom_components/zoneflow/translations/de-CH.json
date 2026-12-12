@@ -2230,7 +2230,11 @@
         "step": {
           "init": {
             "title": "{zone} auf FAO-56 umstellen",
-            "description": "{zone} hat zwei Wochen mit FAO-56-Tagen aufgezeichnet. Derzeit bewässert die Zone nach ihrem aktuellen Modell {current} pro Woche; FAO-56 ergibt aus denselben zwei Wochen {fao56} pro Woche (Temperatur sowie Feuchte, Wind und Sonne, soweit vorhanden). FAO-56 ergibt bei feuchtem Wetter meist weniger und an trockenen, windigen Tagen mehr. Diese Zone auf FAO-56 umstellen? Mit „Wasserbedarfsmodell“ kannst du jederzeit zurückwechseln."
+            "description": "{zone} hat zwei Wochen mit FAO-56-Tagen aufgezeichnet. Derzeit bewässert die Zone nach ihrem aktuellen Modell {current} pro Woche; FAO-56 ergibt aus denselben zwei Wochen {fao56} pro Woche (Temperatur sowie Feuchte, Wind und Sonne, soweit vorhanden). FAO-56 ergibt bei feuchtem Wetter meist weniger und an trockenen, windigen Tagen mehr. Diese Zone auf FAO-56 umstellen? Mit „Wasserbedarfsmodell“ kannst du jederzeit zurückwechseln.",
+            "menu_options": {
+              "switch": "Auf FAO-56 umstellen",
+              "keep": "Mein jetziges Modell behalten"
+            }
           }
         }
       }

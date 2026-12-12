@@ -2230,7 +2230,11 @@
         "step": {
           "init": {
             "title": "Przełącz {zone} na FAO-56",
-            "description": "Strefa {zone} ma zapisane dwa tygodnie dni FAO-56. Teraz podlewa według obecnego modelu {current} tygodniowo; FAO-56 daje z tych samych dwóch tygodni {fao56} tygodniowo (temperatura oraz wilgotność, wiatr i słońce, jeśli je masz). FAO-56 zwykle daje mniej przy wilgotnej pogodzie i więcej w suche, wietrzne dni. Przełączyć tę strefę na FAO-56? W każdej chwili możesz wrócić przez Model zapotrzebowania na wodę."
+            "description": "Strefa {zone} ma zapisane dwa tygodnie dni FAO-56. Teraz podlewa według obecnego modelu {current} tygodniowo; FAO-56 daje z tych samych dwóch tygodni {fao56} tygodniowo (temperatura oraz wilgotność, wiatr i słońce, jeśli je masz). FAO-56 zwykle daje mniej przy wilgotnej pogodzie i więcej w suche, wietrzne dni. Przełączyć tę strefę na FAO-56? W każdej chwili możesz wrócić przez Model zapotrzebowania na wodę.",
+            "menu_options": {
+              "switch": "Przełącz na FAO-56",
+              "keep": "Zachowaj obecny model"
+            }
           }
         }
       }

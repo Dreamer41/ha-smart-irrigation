@@ -193,23 +193,34 @@ def _fao56_placeholders(controller) -> dict[str, str]:
 
 
 class Fao56Fix(_Fix):
-    """Switch the zone's water demand model to FAO-56, on a yes."""
+    """Offer the switch to FAO-56: switch, or keep the current model and don't ask again."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> data_entry_flow.FlowResult:
-        user_input = self._answer(user_input)
         controller = self._controller
         if controller is None:
             return self._gone()
-        if user_input is not None:
-            controller.store.state.demand_model = DEMAND_MODEL_FAO56
-            await controller.store.async_save()
-            controller._notify_status()
-            return self.async_create_entry(data={})
-        return self.async_show_form(
+        return self.async_show_menu(
             step_id="init",
-            data_schema=vol.Schema({}),
+            menu_options=["switch", "keep"],
             description_placeholders=_fao56_placeholders(controller),
         )
+
+    async def async_step_switch(self, user_input: dict[str, Any] | None = None) -> data_entry_flow.FlowResult:
+        controller = self._controller
+        if controller is None:
+            return self._gone()
+        controller.store.state.demand_model = DEMAND_MODEL_FAO56
+        await controller.store.async_save()
+        controller._notify_status()
+        return self.async_create_entry(data={})
+
+    async def async_step_keep(self, user_input: dict[str, Any] | None = None) -> data_entry_flow.FlowResult:
+        controller = self._controller
+        if controller is None:
+            return self._gone()
+        controller.store.state.fao56_offer_declined = True
+        await controller.store.async_save()
+        return self.async_create_entry(data={})  # Home Assistant removes the issue
 
 
 async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[str, Any] | None) -> RepairsFlow:

@@ -2230,7 +2230,11 @@
         "step": {
           "init": {
             "title": "{zone} omzetten naar FAO-56",
-            "description": "{zone} heeft twee weken FAO-56-dagen vastgelegd. Nu geeft de zone volgens het huidige model {current} per week; FAO-56 geeft op dezelfde twee weken {fao56} per week (temperatuur, plus vochtigheid, wind en zon waar je die hebt). FAO-56 geeft bij vochtig weer meestal minder en op droge, winderige dagen meer. Deze zone overzetten op FAO-56? Je kunt altijd terug met 'Waterbehoeftemodel'."
+            "description": "{zone} heeft twee weken FAO-56-dagen vastgelegd. Nu geeft de zone volgens het huidige model {current} per week; FAO-56 geeft op dezelfde twee weken {fao56} per week (temperatuur, plus vochtigheid, wind en zon waar je die hebt). FAO-56 geeft bij vochtig weer meestal minder en op droge, winderige dagen meer. Deze zone overzetten op FAO-56? Je kunt altijd terug met 'Waterbehoeftemodel'.",
+            "menu_options": {
+              "switch": "Overschakelen naar FAO-56",
+              "keep": "Mijn huidige model houden"
+            }
           }
         }
       }

@@ -2230,7 +2230,11 @@
         "step": {
           "init": {
             "title": "Passa {zone} a FAO-56",
-            "description": "{zone} ha due settimane di giorni FAO-56 registrati. Ora innaffia {current} a settimana con il modello attuale; FAO-56 darebbe {fao56} a settimana sulle stesse due settimane (temperatura, più umidità, vento e sole dove li hai). FAO-56 di solito dà meno con tempo umido e più nei giorni secchi e ventosi. Passare questa zona a FAO-56? Puoi tornare indietro quando vuoi con «Modello fabbisogno idrico»."
+            "description": "{zone} ha due settimane di giorni FAO-56 registrati. Ora innaffia {current} a settimana con il modello attuale; FAO-56 darebbe {fao56} a settimana sulle stesse due settimane (temperatura, più umidità, vento e sole dove li hai). FAO-56 di solito dà meno con tempo umido e più nei giorni secchi e ventosi. Passare questa zona a FAO-56? Puoi tornare indietro quando vuoi con «Modello fabbisogno idrico».",
+            "menu_options": {
+              "switch": "Passa a FAO-56",
+              "keep": "Mantieni il modello attuale"
+            }
           }
         }
       }

@@ -2230,7 +2230,11 @@
         "step": {
           "init": {
             "title": "{zone} átállítása FAO-56-ra",
-            "description": "A(z) {zone} zónáról két hétnyi FAO-56 nap van feljegyezve. Jelenleg a mostani modellje szerint heti {current} vizet ad; az FAO-56 ugyanerre a két hétre heti {fao56} adna (a hőmérséklet, valamint a páratartalom, a szél és a napsütés, ahol van ilyen adat). Az FAO-56 párás időben általában kevesebbet, száraz, szeles napokon többet ad. Átállítja ezt a zónát FAO-56-ra? Bármikor visszaállhat a Vízigény-modell beállítással."
+            "description": "A(z) {zone} zónáról két hétnyi FAO-56 nap van feljegyezve. Jelenleg a mostani modellje szerint heti {current} vizet ad; az FAO-56 ugyanerre a két hétre heti {fao56} adna (a hőmérséklet, valamint a páratartalom, a szél és a napsütés, ahol van ilyen adat). Az FAO-56 párás időben általában kevesebbet, száraz, szeles napokon többet ad. Átállítja ezt a zónát FAO-56-ra? Bármikor visszaállhat a Vízigény-modell beállítással.",
+            "menu_options": {
+              "switch": "Váltás FAO-56-ra",
+              "keep": "A jelenlegi modell megtartása"
+            }
           }
         }
       }

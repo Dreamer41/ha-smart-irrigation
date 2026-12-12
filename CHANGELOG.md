@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 For detailed release notes and upgrade instructions, see the **docs/** folder for each version.
 
+## [1.8.5] — Say no to the FAO-56 offer
+
+### Added
+
+- **The "switch to the FAO-56 water estimate?" offer has two choices:** Switch to FAO-56, or Keep my current model. Keep my current model closes the offer and it is not made again for that zone. Before, the only answer was yes, and the offer stayed in Repairs. You can still switch any time with Water Demand Model.
+
+This release also has the 1.8.4 fix. You can update straight to 1.8.5.
+
 ## [1.8.4] — Opening a repair no longer changes a setting
 
 ### Fixed

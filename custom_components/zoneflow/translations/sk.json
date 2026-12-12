@@ -2230,7 +2230,11 @@
         "step": {
           "init": {
             "title": "Prepnúť {zone} na FAO-56",
-            "description": "Zóna {zone} má zaznamenané dva týždne dní FAO-56. Teraz polieva podľa svojho súčasného modelu {current} týždenne; FAO-56 dáva z tých istých dvoch týždňov {fao56} týždenne (teplota a tam, kde ich máte, vlhkosť, vietor a slnko). FAO-56 zvyčajne dáva menej vo vlhkom počasí a viac v suchých, veterných dňoch. Prepnúť túto zónu na FAO-56? Kedykoľvek sa môžete vrátiť cez Model potreby vody."
+            "description": "Zóna {zone} má zaznamenané dva týždne dní FAO-56. Teraz polieva podľa svojho súčasného modelu {current} týždenne; FAO-56 dáva z tých istých dvoch týždňov {fao56} týždenne (teplota a tam, kde ich máte, vlhkosť, vietor a slnko). FAO-56 zvyčajne dáva menej vo vlhkom počasí a viac v suchých, veterných dňoch. Prepnúť túto zónu na FAO-56? Kedykoľvek sa môžete vrátiť cez Model potreby vody.",
+            "menu_options": {
+              "switch": "Prepnúť na FAO-56",
+              "keep": "Ponechať súčasný model"
+            }
           }
         }
       }
