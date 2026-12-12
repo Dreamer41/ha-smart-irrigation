@@ -171,6 +171,26 @@ async def test_two_weeks_of_fao56_days_raise_the_switch_offer_and_the_fix_switch
 
 
 @pytest.mark.asyncio
+async def test_opening_the_fao56_offer_changes_nothing_until_it_is_submitted(hass):
+    """Through Home Assistant's own repairs flow manager: it hands the first step the issue id as
+    its input, which switched the zone just by opening the offer (1.8.3)."""
+    from homeassistant.setup import async_setup_component
+
+    from custom_components.zoneflow import issues
+
+    assert await async_setup_component(hass, "repairs", {})
+    c = await _zone(hass, model=DEMAND_MODEL_TIERS)
+    c.store.state.et0_day_history = _history([4.0] * 14)
+    issues.async_check(c)
+    manager = hass.data["repairs"]["flow_manager"]
+    form = await manager.async_init(DOMAIN, data={"issue_id": f"{c.entry.entry_id}_fao56_offer"})
+    assert form["type"] == "form"
+    assert c.store.state.demand_model == DEMAND_MODEL_TIERS
+    done = await manager.async_configure(form["flow_id"], {})
+    assert done["type"] == "create_entry" and c.store.state.demand_model == DEMAND_MODEL_FAO56
+
+
+@pytest.mark.asyncio
 async def test_a_new_zone_starts_on_fao56_and_a_saved_zone_keeps_its_model(hass, hass_storage, tmp_path):
     from dataclasses import asdict
 

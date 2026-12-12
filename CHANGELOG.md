@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 For detailed release notes and upgrade instructions, see the **docs/** folder for each version.
 
+## [1.8.4] — Opening a repair no longer changes a setting
+
+### Fixed
+
+- **Opening a ZoneFlow repair changed the zone's settings straight away.** Opening the "switch to the FAO-56 water estimate?" offer switched the zone without a yes, opening the "missing phone" repair cleared the phone, opening the "sensor offline" repair removed that sensor, and the flow rate repair skipped its first screen. Nothing changes now until you press Submit. This was in 1.8.3 and earlier versions with these repairs.
+
+### Upgrading
+
+Check the zones where you opened a ZoneFlow repair: the **Water Demand Model**, the phone in the zone or area settings, and the sensors. Set back anything you did not mean to change.
+
 ## [1.8.3] — Safer valves, steadier rain
 
 ### Fixed

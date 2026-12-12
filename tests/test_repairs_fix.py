@@ -4,9 +4,14 @@ from __future__ import annotations
 import pytest
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.setup import async_setup_component
 
 from custom_components.zoneflow import issues, repairs
-from custom_components.zoneflow.const import CONF_NOTIFY_ENTITY, CONF_AREA_ID, DOMAIN
+from custom_components.zoneflow.const import (
+    CONF_AREA_ID,
+    CONF_NOTIFY_ENTITY,
+    DOMAIN,
+)
 
 from .test_areas import AREA_TEMP, _area
 from .test_plants import _boot, _ctl, _zone
@@ -158,3 +163,38 @@ async def test_a_greenhouse_thermometer_is_replaced_as_the_inside_sensor(hass, f
     assert house.options[CONF_INSIDE_TEMP_ENTITY] == "sensor.gh_new"
     assert not house.options.get("outdoor_temp_entity")  # not put where it does nothing
 
+
+
+# Home Assistant opens a fix with data={"issue_id": ...}, which reaches the first step as its input.
+# Calling async_step_init() by hand hides that, so these go through its own flow manager.
+async def _open(hass, issue_id):
+    assert await async_setup_component(hass, "repairs", {})
+    await hass.async_block_till_done()
+    manager = hass.data["repairs"]["flow_manager"]
+    return manager, await manager.async_init(DOMAIN, data={"issue_id": issue_id})
+
+
+@pytest.mark.asyncio
+async def test_opening_the_phone_and_sensor_fixes_changes_nothing(hass, fake_valve_services):
+    zone = _zone(hass, valve=VALVE, **{CONF_NOTIFY_ENTITY: "notify.gone"})
+    await _boot(hass, zone)
+    c = _ctl(hass, zone)
+    hass.states.async_set(OUTDOOR_TEMP, "unavailable")
+    c.store.state.offline_since[OUTDOOR_TEMP] = 0.0
+    c.store.state.offline_since["notify.gone"] = 0.0
+    issues.async_check(c)
+    before = (dict(zone.data), dict(zone.options))
+    for issue_id in (f"{zone.entry_id}_notify_missing", f"{zone.entry_id}_sensor_offline_temperature"):
+        _manager, form = await _open(hass, issue_id)
+        assert form["type"] is FlowResultType.FORM and form["step_id"] == "init"
+        await hass.async_block_till_done()
+        assert (dict(zone.data), dict(zone.options)) == before
+
+
+@pytest.mark.asyncio
+async def test_opening_the_flow_rate_fix_shows_its_first_screen(hass, fake_valve_services):
+    zone = _zone(hass, valve=VALVE)
+    await _boot(hass, zone)
+    issues.async_check(_ctl(hass, zone))
+    _manager, form = await _open(hass, f"{zone.entry_id}_flow_rate_default")
+    assert form["type"] is FlowResultType.FORM and form["step_id"] == "init"

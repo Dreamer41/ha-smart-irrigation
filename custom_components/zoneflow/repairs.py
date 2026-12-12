@@ -56,6 +56,14 @@ class _Fix(RepairsFlow):
     def _controller(self):
         return self.hass.data.get(DOMAIN, {}).get(self._entry_id)
 
+    @staticmethod
+    def _answer(user_input: dict[str, Any] | None) -> dict[str, Any] | None:
+        """What the person submitted, or None while the screen is only being opened: Home Assistant
+        hands the first step {"issue_id": ...} as its input, which must not count as a yes (1.8.4)."""
+        if user_input is not None and "issue_id" in user_input:
+            return None
+        return user_input
+
     def _gone(self):
         return self.async_abort(reason="zone_gone")
 
@@ -73,6 +81,7 @@ class NotifyFix(_Fix):
     """The phone no longer exists: pick another, or none."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> data_entry_flow.FlowResult:
+        user_input = self._answer(user_input)
         entry = self._entry
         if entry is None:
             return self._gone()
@@ -97,6 +106,7 @@ class SensorFix(_Fix):
     """A sensor has been offline for days: pick its replacement, or take it away."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> data_entry_flow.FlowResult:
+        user_input = self._answer(user_input)
         entry = self._entry
         role = str(self._data.get("role", ""))
         if entry is None or role not in SENSOR_SETTINGS:
@@ -123,6 +133,7 @@ class FlowRateFix(_Fix):
     """The flow rate was never set: run the valve, then enter what came out."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> data_entry_flow.FlowResult:
+        user_input = self._answer(user_input)
         controller = self._controller
         if controller is None:
             return self._gone()
@@ -185,6 +196,7 @@ class Fao56Fix(_Fix):
     """Switch the zone's water demand model to FAO-56, on a yes."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> data_entry_flow.FlowResult:
+        user_input = self._answer(user_input)
         controller = self._controller
         if controller is None:
             return self._gone()
